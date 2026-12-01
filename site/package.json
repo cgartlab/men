@@ -22,7 +22,7 @@
     "check-vspace": "node scripts/visual-spacing-audit.mjs"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.149",
+    "@iconify-json/lucide": "^1.2.161",
     "astro": "^7.4.4",
     "astro-icon": "^1.2.0"
   },
