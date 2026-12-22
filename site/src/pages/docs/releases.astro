@@ -10,7 +10,7 @@ const pageDesc = '版本历史与路线图：当前版本亮点、全部正式�
 const base = '/';
 
 const infobox = [
-  { k: '当前版本', v: `<code>${SITE.version}</code>（2026-10-07 正式对外发布）` },
+  { k: '当前版本', v: `<code>${SITE.version}</code>（2026-11-01 发布）` },
   { k: '里程碑', v: '<strong>M0–M7</strong> 全部完成' },
   { k: '许可证', v: '<code>MIT</code>' },
   { k: '版本规范', v: 'SemVer 2.0.0（<code>X.Y.Z</code>）' },
@@ -60,7 +60,7 @@ const seealso = [
                                     <tr>
               <td><strong>v0.6.2</strong></td>
               <td>2026-11-01</td>
-              <td>发布主题「**TL;DR**：发布在 CI 侧可审计了 —— 新增 Release Guard workflow + 本地 `--require-ci` 预检，杜绝"本地打 tag 绕过 CI"的发布；站点品牌换新（暖纸底 + 新标识 + 文案去术语化）；新增 `docs/brand.md` 品牌规范。另外把 argus 设计评审的模型队列交还上游统一维护，不再在本仓库 pin 模型。**本仓库的 6 个 agent 全部改用 OpenCode free 模型**（此前 free 预设 100% 不可用，已修）。」。</td>
+              <td>发布主题「发布门禁 + 站点品牌换新 + free 模型统一」。</td>
             </tr>
 <tr>
               <td><strong>v0.6.1</strong></td>
@@ -155,9 +155,9 @@ const seealso = [
     <section id="current-release" class="doc-section">
       <h2>当前版本亮点</h2>
             <p>
-              当前版本 <code>v0.6.2</code> 于 2026-11-01 发布，主题为「**TL;DR**：发布在 CI 侧可审计了 —— 新增 Release Guard workflow + 本地 `--require-ci` 预检，杜绝"本地打 tag 绕过 CI"的发布；站点品牌换新（暖纸底 + 新标识 + 文案去术语化）；新增 `docs/brand.md` 品牌规范。另外把 argus 设计评审的模型队列交还上游统一维护，不再在本仓库 pin 模型。**本仓库的 6 个 agent 全部改用 OpenCode free 模型**（此前 free 预设 100% 不可用，已修）。」。
+              当前版本 <code>v0.6.2</code> 于 2026-11-01 发布，主题为「发布门禁 + 站点品牌换新 + free 模型统一」。
             </p>
-            <h3>v0.6.2「**TL;DR**：发布在 CI 侧可审计了 —— 新增 Release Guard workflow + 本地 `--require-ci` 预检，杜绝"本地打 tag 绕过 CI"的发布；站点品牌换新（暖纸底 + 新标识 + 文案去术语化）；新增 `docs/brand.md` 品牌规范。另外把 argus 设计评审的模型队列交还上游统一维护，不再在本仓库 pin 模型。**本仓库的 6 个 agent 全部改用 OpenCode free 模型**（此前 free 预设 100% 不可用，已修）。」</h3>
+            <h3>v0.6.2「发布门禁 + 站点品牌换新 + free 模型统一」</h3>
             <ul>
               <li><strong>发布门禁</strong>（[#156](https://github.com/cgartlab/men/issues/156)）：新增 <code>.github/workflows/release-guard.yml</code>（Release Guard），tag push（<code>v*</code>）触发时对 tag commit 跑完整门禁（语法检查 / tests / verify.mjs / release dry-run / tag↔package.json 版本一致性 / CHANGELOG 条目检查），失败即 workflow 红，让「本地打 tag 绕过 CI 状态」的发布立即可见、可审计</li>
               <li><strong><code>release.mjs --require-ci</code></strong>（[#156](https://github.com/cgartlab/men/issues/156) 方案 B）：发布前调用 GitHub API 查询目标 commit 的 combined status 与 check-runs，任一 check 为 failure / cancelled / timed_out / action_required 或 combined status 非 success（含 pending）时拒绝发布（exit 1）；<code>--dry-run</code> 组合可预览校验结果。与 Release Guard 构成本地+CI 双保险</li>
@@ -296,7 +296,7 @@ npm run release:all        # 全部 = --push + --gh-release + --npm</code></pre>
         <li>读取 <code>package.json</code> 的 version 并校验 SemVer（非法退出码 2）</li>
         <li>bump 版本号并写回 <code>package.json</code></li>
         <li>在 <code>CHANGELOG.md</code> 的 <code>[Unreleased]</code> 下插入新版本节，迁移已整理条目</li>
-        <li>同步版本号到 JSON/文本文件（<code>opencode.json</code>、<code>configure.astro</code>、<code>AGENTS.md</code> 等 8 处）。</li>
+        <li>同步版本号到 JSON/文本文件（<code>package-lock.json</code>、<code>configure.astro</code>、<code>AGENTS.md</code> 等 13 处）。</li>
         <li>若已 <code>git init</code>：<code>git add</code> + <code>git commit -m "chore(release): vX.Y.Z"</code> + <code>git tag vX.Y.Z</code></li>
         <li>用 <code>scripts/release-notes.mjs</code> 提取只含当前版本的 release notes</li>
       </ol>
@@ -326,7 +326,7 @@ gh release create vX.Y.Z --title "vX.Y.Z — 主题" --notes-file /tmp/release-n
       <p>
         <code>.github/workflows/ci.yml</code> 的 validate job 在每次 push / PR 时执行
         <code>node scripts/release.mjs --dry-run</code>（release dry-run），
-        确保发版脚本本身可通过机械验证；另有 PR 自动打标与指派。
+        确保发版脚本本身可通过机械验证；另有 PR 自动打标与指派。tag push（<code>v*</code>）时 <code>release-guard.yml</code>（Release Guard）对 tag commit 跑完整门禁——见上文「发布门禁」。
       </p>
       <SrcRef files={['docs/guide/release.md','.github/workflows/ci.yml']} />
     </section>

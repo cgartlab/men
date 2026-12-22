@@ -244,7 +244,6 @@ test('release: 版本同步清单覆盖全部版本引用载体', () => {
   assert.deepStrictEqual(VERSION_JSON_FILES, [
     'package-lock.json',
     'site/package-lock.json',
-    'opencode.json',
     'site/package.json',
   ]);
   const textMust = [

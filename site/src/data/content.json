@@ -581,10 +581,10 @@
       }
     ],
     "weekly": {
-      "name": "玄光周刊",
+      "name": "玄光专栏",
       "since": "2025/01/03",
-      "latest": "No.18",
-      "desc": "一份公开的创作笔记，分享一周里的所思、所用、所见、所闻。已发布 18 期。"
+      "latest": "No.27",
+      "desc": "一份公开的创作笔记，分享一周里的所思、所用、所见、所闻。"
     },
     "openSource": "CG 艺术实验室的所有代码采用 MIT License 发布，文章与设计作品采用 CC BY-NC-SA 4.0 许可。Men 项目基于相同理念，完全开源，欢迎 fork、贡献、批评、指正。",
     "links": [
@@ -601,8 +601,8 @@
         "href": "https://github.com/cgartlab"
       },
       {
-        "label": "玄光周刊",
-        "href": "https://cgartlab.com/weekly/"
+        "label": "玄光专栏",
+        "href": "https://cgartlab.com/column/"
       },
       {
         "label": "X / Twitter",

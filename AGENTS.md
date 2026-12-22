@@ -27,7 +27,7 @@ v0.6.2（M0–M7 完成）。npm 包 `@cgartlab/men` 已发布（`npx @cgartlab/
 | `opencode.json` | OpenCode 根配置：`default_agent: "men"`，加载 `AGENTS.md`，**不含 MCP**（CC Switch 统一管理） |
 | `~/.config/opencode/men.jsonc` | 全局 Agent 模型配置（用户级，preset 切换 + 逐 Agent 覆盖） |
 | `.opencode/agent/*.md` | **6 个 agent 定义（唯一源代码）**。每次编辑必须先 read 再 edit |
-| `.opencode/skills/*/SKILL.md` | 15 个技能包（ji×4/si×2/xun×3/chi×2/yi×2/men×2） |
+| `.opencode/skills/*/SKILL.md` | 16 个技能包（ji×4/si×2/xun×3/chi×2/yi×2/men×2 + 跨角色 hermes-bot-mode） |
 | `.opencode/command/*.md` | 自定义命令：`ultrawork` / `verify` / `hyperplan` / `gh-issue`（本地意图 → issue → 云端执行） |
 | `gh-flow/` | 半自动化 GitHub 工作流模板：`AGENTS.gh-flow.md`（云端执行 agent 约束）+ `opencode.gh-flow.json`；由 `.github/workflows/agent-run.yml` 触发 |
 | `.opencode/plugins/men-verify.ts` | 产物机械验证自动插件（write/edit 后自动跑 verify.mjs） |
@@ -121,7 +121,7 @@ node scripts/install.mjs --skip-deps --skip-verify --json
 
 ## 版本同步（发版步骤）
 
-`node scripts/release.mjs` 自动同步版本号到：JSON（`package-lock.json` / `site/package-lock.json` / `opencode.json` / `site/package.json`）+ 文本（`site/src/pages/docs/configure.astro` / `AGENTS.md` / `docs/guide/milestones.md` / `docs/governance.md` / `knowledge/README.md` / `.opencode/skills/men-status/SKILL.md` / `docs/integrations/argus.md`）。lockfile 的 `packages[""]` 根版本对任意 `*-lock.json` 生效。
+`node scripts/release.mjs` 自动同步版本号到：JSON（`package-lock.json` / `site/package-lock.json` / `site/package.json`）+ 文本（`site/src/pages/docs/configure.astro` / `AGENTS.md` / `docs/guide/milestones.md` / `docs/governance.md` / `knowledge/README.md` / `.opencode/skills/men-status/SKILL.md` / `docs/integrations/argus.md` / `docs/integrations/skillhub.md` / `docs/dsh-customization.md` / `scripts/skillhub-publish.mjs`），共 **13 处**。lockfile 的 `packages[""]` 根版本对任意 `*-lock.json` 生效。`opencode.json` 无 `version` 字段（OpenCode 配置不含 version 概念），不参与同步——此前的清单条目是空操作，已移除。
 
 **唯一不在同步列表的只有一处，发版后必须手动**：
 

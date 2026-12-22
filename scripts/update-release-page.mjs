@@ -11,7 +11,7 @@
  * 行为：
  *   1. 版本历史表：在 <tbody> 首个 <tr> 前插入新版本行（该版本已存在则跳过 → 幂等）
  *   2. 当前版本亮点：替换 "当前版本 vX.Y.Z 于 ..." 段落 + <h3> 标题 + <ul> 列表
- *   3. infobox 日期：更新 "YYYY-MM-DD 发布" 为新日期
+ *   3. infobox 日期：更新 "（YYYY-MM-DD 发布）" 括号句式为新日期（括号锚定，避免误伤正文里的裸日期）
  *   4. 版本列表：在版本计数段落中追加新版本号（已存在则跳过）
  *   5. 版本计数：更新 "共发布 N 个正式版本" 中的 N（按版本列表实际长度推导，不自增）
  *   6. 截至日期：同段 "截至 YYYY-MM-DD" 同步更新为新日期
@@ -192,12 +192,12 @@ function updateFile(content, cfg) {
     skipped.push("highlight");
   }
 
-  // ── 3. infobox 日期：更新 "YYYY-MM-DD 发布" ──
-  const dateRe = /\d{4}-\d{2}-\d{2} 发布/;
+  // ── 3. infobox 日期：更新 "（YYYY-MM-DD 发布）" 括号句式 ──
+  const dateRe = /（\d{4}-\d{2}-\d{2} 发布）/;
   const dateMatch = content.match(dateRe);
   if (dateMatch) {
-    if (dateMatch[0] !== `${date} 发布`) {
-      content = content.replace(dateRe, `${date} 发布`);
+    if (dateMatch[0] !== `（${date} 发布）`) {
+      content = content.replace(dateRe, `（${date} 发布）`);
       changes.push("infobox-date");
     }
   } else {

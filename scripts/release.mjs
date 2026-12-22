@@ -15,7 +15,7 @@
  *   3. 更新 package.json version（保留 JSON 格式）
  *   4. 更新 CHANGELOG.md：在 ## [Unreleased] 下插入 ## [vX.Y.Z] - <date>，
  *      并把 Unreleased 节中已整理的条目迁移到新版本节（空节按 Added/Changed/Fixed 占位）
- *   5. 同步版本号到 JSON/文本文件（opencode.json、configure.astro、AGENTS.md 等）
+ *   5. 同步版本号到 JSON/文本文件（package-lock.json、configure.astro、AGENTS.md 等）
  *   6. 若 git 仓库存在：git add + git commit + git tag
  *
  * 可选流程（需 flag 启用）：
@@ -63,7 +63,6 @@ export { VERSION_JSON_FILES, VERSION_TEXT_FILES, VERSION_TEXT_PATTERNS };
 const VERSION_JSON_FILES = [
   "package-lock.json",          // 顶层 version + packages[""].version 两处
   "site/package-lock.json",     // 站点 lockfile 根版本（此前漏同步，#116 rebase 时漂过）
-  "opencode.json",
   "site/package.json",
 ];
 // 发布时需同步版本号的文本文件（用 oldVersion → newVersion 文本替换）

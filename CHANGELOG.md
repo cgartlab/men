@@ -28,6 +28,18 @@
 - **`release.mjs` 产出的 CHANGELOG 版本标题丢失 compare 链接**：`bumpChangelog()` 只写 `## [vX.Y.Z] - <date>`，于是每次发版后新版本段与重置后的 `## [Unreleased]` 都不带链接，而其余 20 个历史版本段全是 `## [vX.Y.Z](…/compare/vPrev...vX.Y.Z)`。v0.6.2 就是这么发出去的。现在 `bumpChangelog` 接收上一个版本号，两处标题都补齐 compare 链接（`prevVersion` 可带或不带 `v` 前缀，缺省时退回无链接形式以兼容旧调用）
 - **GitHub Release 标题被 TL;DR 整段污染**：`gh release create` 的 `--title` 直接取 CHANGELOG 里首个 `> ` 整行，而 TL;DR 后来改成了「一整段」的格式，导致 v0.6.2 的 Release 标题变成 **263 字**（历史惯例是 `vX.Y.Z — 短主题`，≤44 字）。新增 `shortReleaseTheme()`：剥掉 `> ` 与 `**TL;DR**：` 前缀、去掉行内 markdown 标记、按 `——` / 句号截断、超长硬截到 44 字加省略号
 - **`## [v0.6.2]` 与 `## [Unreleased]` 的 compare 链接补回**（v0.6.2 已发布，属产物修正）：`v0.6.2` 段补 `compare/v0.6.1...v0.6.2`，Unreleased 段补 `compare/v0.6.2...main`；同时修掉 v0.6.2 段 TL;DR 与「你需要做什么」之间的多余空行
+- **main 分支上线产物无产物级校验**：`deploy.yml` 构建后新增 `Check built site` 步骤（跑 `check-site.mjs`），main push 从「构建成功即上线」变为「产物级门禁通过才上线」；`site.yml` 的 PR 触发不变
+- **`verify.mjs` 的 secrets 门禁 0 文件空转**：`SECRET_EXTS` 补 `.md`（角色目标 `men.md` 此前从未被扫描，CI 与 Release Guard 同源空转）；并拆出 `CODE_SCAN_EXTS` 隔离 deps 检查扫描面，避免扩展集共用导致改动扩散
+- **site lockfile 211 条 `resolved` 指向 npmmirror 致 npm 12 拒装**：统一改回 `registry.npmjs.org`（`integrity` 不变）
+- **网站信息与仓库实态脱节**：`configure.astro` 的模型表仍停在 sensenova 时代（6 行全错）、技能包 15→16、自定义命令 3→4、删掉 opencode.json 不存在的 `version` 字段描述、「模型以配置为准」改为与实测一致的 frontmatter 优先级；`releases.astro` 的当前版本亮点三处主题被 TL;DR 整段污染、infobox 日期写成 v0.6.1 的 2026-10-07；`docs/index.astro` 九章→十章；`about.astro` 与 `content.json` 的周刊期数 18→No.27、链接 `/weekly/`→`/column/`、栏目名改「玄光专栏」
+- **`update-release-page.mjs` 的 infobox 日期正则永不命中真实页面**：`dateRe` 原为 `/\d{4}-\d{2}-\d{2} 发布/`，是首次匹配替换语义，`:13` 措辞夹了「正式对外」故永不命中，而 `:158` 每次先被 highlight 步骤更新成新值，导致 infobox 日期永远「无变化」。改为括号锚定 `/（\d{4}-\d{2}-\d{2} 发布）/`，只命中 infobox 的括号句式，`:158` 的裸日期不再误匹配。测试夹具此前用的是规范句式，从未复现真实页面的偏离措辞——这是测试全绿而线上一直错的原因
+- **`release.mjs` 的版本同步清单含一个空操作条目**：`opencode.json` 无 `version` 字段（OpenCode 配置不含 version 概念），`syncVersionFiles` 对其静默跳过、dry-run 显示「无需变更」，但文档与测试都把它当真实同步项。已从清单移除，同步清单收敛为 13 处（3 JSON + 10 文本）
+- **`AGENTS.md` 两处计数失真**：技能包「15 个」→ 16 个（补跨角色 `hermes-bot-mode`）；版本同步清单「11 个文件」→ 13 处并说明 `opencode.json` 为何不参与
+
+### Security
+
+- **parse5 override 到 8.1.1**：npm `overrides` 强推，消除 `GHSA-wp8c-jm64-5g84`（低位代理数解码越界导致 DoS，影响 `>=7.0.0 <8.1.1`）带出的 4 个 high 审计条目（唯一独立公告为 `parse5`，其余 3 个为传递依赖继承等级），本地 `npm audit` 归零。已知限制：parse5 8 为 ESM-only，Node < 22.12 上 `require("parse5")` 会 `ERR_REQUIRE_ESM`；men 自身代码不走该加载链，无实际影响，但第三方在旧 Node 上走 `@opentui/solid` JSX 运行时转译会命中
+- **site 依赖安全 override**（[#204](https://github.com/cgartlab/men/pull/204)）：`css-what` / `vite` / `semver` 钉到已修复版本
 
 ## [v0.6.2](https://github.com/cgartlab/men/compare/v0.6.1...v0.6.2) - 2026-11-01
 
