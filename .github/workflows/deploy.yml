@@ -27,6 +27,15 @@ jobs:
         run: |
           npm ci
           npm run build
+      # main 分支的产物级门禁：扫 site/dist（UTF-8 / mojibake / 空 slot / base 回归 /
+      # 路由锚点 / 来源链接死链），零常驻进程、不依赖活服务器。
+      # 放在 Upload artifact 之前：失败则不产出 artifact，deploy job 随之不执行，
+      # 站点停在上一个好版本 —— 这正是门禁语义。
+      # 此前 main 的产物只有「构建成功」这一条证据，产物内容无覆盖；site.yml 的
+      # check-site 只在 PR 改 site/** 时触发，不覆盖 main 上线路径。
+      - name: Check built site
+        working-directory: site
+        run: npm run check-site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

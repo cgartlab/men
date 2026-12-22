@@ -56,8 +56,15 @@ const USAGE_TEXT = `用法: node scripts/verify.mjs <target> [--json] [--sid <si
 
 // 排除的目录（不进入递归）
 const SKIP_DIRS = new Set(["node_modules", ".venv", "dist", "build", ".git"]);
-// 密钥扫描的文件扩展
-const SECRET_EXTS = new Set([".py", ".ts", ".tsx", ".js", ".mjs", ".json", ".cjs"]);
+// 代码类文件扩展：deps-import-consistency 的扫描范围（scripts / plugins / command）。
+// 与密钥扫描刻意分开：依赖引用检查只关心代码文件，纳入 .md 会无谓扩大其扫描面。
+const CODE_SCAN_EXTS = new Set([".py", ".ts", ".tsx", ".js", ".mjs", ".json", ".cjs"]);
+// 密钥扫描的文件扩展：代码类 + .md。
+// 含 .md 的原因：角色定义（.opencode/agent/*.md）是 verify 的主要 target，此前不含 .md
+// 会导致 listFiles 返回空数组、checkSecrets 在「0 个文件扫描」下无条件 PASS
+// （空转假绿，CI 与 release-guard 均同源）。men.md 实测无密钥模式命中。
+// 不复用 CODE_SCAN_EXTS：两者语义不同，共用会让任一方的改动悄悄扩散到另一方。
+const SECRET_EXTS = new Set([...CODE_SCAN_EXTS, ".md"]);
 // 代码文件扩展（待办标记扫描的 FAIL 级作用域；文档/配置仅 WARN）
 const CODE_EXTS = new Set([".py", ".ts", ".tsx", ".js", ".mjs", ".cjs"]);
 // 全量扫描的扩展（待办标记 / 结构检查等）
@@ -747,7 +754,7 @@ export function checkDepsImportConsistency(targetPath) {
   // 扫描 scripts/、.opencode/plugins/、.opencode/command/ 下的代码文件
   const scanDirs = ["scripts", ".opencode/plugins", ".opencode/command"].map(d => path.join(ROOT, d));
   const files = [];
-  for (const d of scanDirs) walk(d, SECRET_EXTS, files);
+  for (const d of scanDirs) walk(d, CODE_SCAN_EXTS, files);
   const missingRefs = [];
   for (const name of names) {
     if (DEP_IMPORT_WHITELIST.includes(name)) continue;
