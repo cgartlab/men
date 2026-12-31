@@ -35,12 +35,14 @@
 - **`update-release-page.mjs` 的 infobox 日期正则永不命中真实页面**：`dateRe` 原为 `/\d{4}-\d{2}-\d{2} 发布/`，是首次匹配替换语义，`:13` 措辞夹了「正式对外」故永不命中，而 `:158` 每次先被 highlight 步骤更新成新值，导致 infobox 日期永远「无变化」。改为括号锚定 `/（\d{4}-\d{2}-\d{2} 发布）/`，只命中 infobox 的括号句式，`:158` 的裸日期不再误匹配。测试夹具此前用的是规范句式，从未复现真实页面的偏离措辞——这是测试全绿而线上一直错的原因
 - **`release.mjs` 的版本同步清单含一个空操作条目**：`opencode.json` 无 `version` 字段（OpenCode 配置不含 version 概念），`syncVersionFiles` 对其静默跳过、dry-run 显示「无需变更」，但文档与测试都把它当真实同步项。已从清单移除，同步清单收敛为 13 处（3 JSON + 10 文本）
 - **`AGENTS.md` 两处计数失真**：技能包「15 个」→ 16 个（补跨角色 `hermes-bot-mode`）；版本同步清单「11 个文件」→ 13 处并说明 `opencode.json` 为何不参与
+- **`.opencode` 依赖 peer 冲突导致安装失败**：`.opencode/package.json` 锁 `@opentui/core` / `@opentui/solid` 0.5.10（`solid-js` 1.9.17），但 `@opencode/plugin@2.2.1` 的 peer 要求精确 `@opentui/core@0.7.0` / `@opentui/solid@0.7.0`，而 `@opentui/solid@0.7.0` 又要求 `solid-js@1.9.12` → `npm install --prefix .opencode` 直接 `ERESOLVE` 失败，安装器在真实新装时会卡在这一步。修复：`@opencode/plugin` 升到 2.7.0，`@opentui/core` / `@opentui/solid` 升到 0.9.19（peer 为 `>=0.8.0`，solid-js 1.9.17 满足），并同步 `scripts/install.mjs` 的 `FALLBACK_OPENCODE_DEPS`（由 `test/install.test.mjs` 逐字锁定）。实测 `npm install --prefix .opencode` 通过、`npm test` 288/288、`npm run verify` 10/10
 
 ### Security
 
 - **parse5 override 到 8.1.1**：npm `overrides` 强推，消除 `GHSA-wp8c-jm64-5g84`（低位代理数解码越界导致 DoS，影响 `>=7.0.0 <8.1.1`）带出的 4 个 high 审计条目（唯一独立公告为 `parse5`，其余 3 个为传递依赖继承等级），本地 `npm audit` 归零。已知限制：parse5 8 为 ESM-only，Node < 22.12 上 `require("parse5")` 会 `ERR_REQUIRE_ESM`；men 自身代码不走该加载链，无实际影响，但第三方在旧 Node 上走 `@opentui/solid` JSX 运行时转译会命中
 - **site 依赖安全 override**（[#204](https://github.com/cgartlab/men/pull/204)）：`css-what` / `vite` / `semver` 钉到已修复版本
 - **site `domutils` override 到 4.1.0**：domutils 被 `css-select@6.0.0` 钉在 `3.2.2`（`css-select@6` 声明 `domutils ^3.2.2`，经 `svgo@4.1.0` 引入），而安全公告要求 `>=4.1.0`，导致 Dependabot 的 /site domutils 安全更新工作流持续失败（`audit result not viable: dependency_still_vulnerable`）。`overrides` 强推 `domutils` 到 `4.1.0`，`npm audit` 归零；本地 `npm run build` 实测 16 页构建通过，证明 `domutils@4` 与 `css-select@6` 运行时兼容
+- **`.opencode` 的 `parse5` override 到 8.1.1**：`.opencode` 是独立 npm 工程，不继承根 `overrides`，因此 `@opentui/solid` 传递的 `parse5` high 审计条目一直存在；补上 override 后 `.opencode` 审计 high 从 6 降到 1（剩余 1 条为 `@opencode/plugin` 传递的 `tar`，属上游依赖，需上游修复或人工评估 override，本轮未强改）
 
 ## [v0.6.2](https://github.com/cgartlab/men/compare/v0.6.1...v0.6.2) - 2026-11-01
 
