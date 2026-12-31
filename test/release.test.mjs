@@ -325,20 +325,12 @@ test('release procFailInfo: null result → exit -1', () => {
 });
 
 // ── checkRemoteCiStatus（Issue #156 方案 B）────────────────
-test('release checkRemoteCiStatus: 无 git 目录 → 查询失败标记，不崩溃', () => {
-  // 在临时空目录（无 .git 无 remote）下调用：headSha 获取失败 → ok:false + 查询失败
-  const tmp = makeTmp();
-  try {
-    const r = checkRemoteCiStatus({});
-    // 注意：cwd 是测试进程目录（REPO_ROOT 由 import 时绑定），这里验证的是「sha 缺失时
-    // 尝试 git rev-parse HEAD 失败」路径；用显式无效 sha 走 gh api 会因 gh 存在而真实查询。
-    // 为保持测试确定性：断言返回结构合法即可（ok 布尔 + reason 字符串 + details 对象）
-    assert.strictEqual(typeof r.ok, 'boolean');
-    assert.strictEqual(typeof r.reason, 'string');
-    assert.ok(r.details && typeof r.details === 'object');
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
+test('release checkRemoteCiStatus: 返回结构合法（ok 布尔 + reason 字符串 + details 对象）', () => {
+  // 这里只锁返回结构；「无 git 目录 / 无 remote」的早退分支由下一条用例显式构造环境覆盖。
+  const r = checkRemoteCiStatus({});
+  assert.strictEqual(typeof r.ok, 'boolean');
+  assert.strictEqual(typeof r.reason, 'string');
+  assert.ok(r.details && typeof r.details === 'object');
 });
 
 test('release checkRemoteCiStatus: 显式无效 sha → ok:false，不抛异常', () => {

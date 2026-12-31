@@ -36,6 +36,12 @@
 - **`release.mjs` 的版本同步清单含一个空操作条目**：`opencode.json` 无 `version` 字段（OpenCode 配置不含 version 概念），`syncVersionFiles` 对其静默跳过、dry-run 显示「无需变更」，但文档与测试都把它当真实同步项。已从清单移除，同步清单收敛为 13 处（3 JSON + 10 文本）
 - **`AGENTS.md` 两处计数失真**：技能包「15 个」→ 16 个（补跨角色 `hermes-bot-mode`）；版本同步清单「11 个文件」→ 13 处并说明 `opencode.json` 为何不参与
 - **`.opencode` 依赖 peer 冲突导致安装失败**：`.opencode/package.json` 锁 `@opentui/core` / `@opentui/solid` 0.5.10（`solid-js` 1.9.17），但 `@opencode/plugin@2.2.1` 的 peer 要求精确 `@opentui/core@0.7.0` / `@opentui/solid@0.7.0`，而 `@opentui/solid@0.7.0` 又要求 `solid-js@1.9.12` → `npm install --prefix .opencode` 直接 `ERESOLVE` 失败，安装器在真实新装时会卡在这一步。修复：`@opencode/plugin` 升到 2.7.0，`@opentui/core` / `@opentui/solid` 升到 0.9.19（peer 为 `>=0.8.0`，solid-js 1.9.17 满足），并同步 `scripts/install.mjs` 的 `FALLBACK_OPENCODE_DEPS`（由 `test/install.test.mjs` 逐字锁定）。实测 `npm install --prefix .opencode` 通过、`npm test` 288/288、`npm run verify` 10/10
+- **网站与文档信息与仓库现状全面对齐**：`site/src/data/content.json`、`site/src/pages/{about,mechanisms,roles,index}.astro`、`site/src/pages/docs/architecture.astro`、`README.md` 与 `docs/` 现状口径统一——verify 五项→**10 项**；技能 15→**16**；命令 3→**4**（补 `/gh-issue`）；脚本 17→**19**；事件数组按 `event.mjs` 的 KINDS 重写为正确的 **14 种**；删除不实的 Docker 平台与 `npm run deploy` 说明（改为 main push 自动触发 GitHub Actions 部署）；M1 计数、角色模型、过时 `@opencode-ai/plugin` 表述同步修正；不可核实的作者统计（「累计发表 181,790+ 字」「玄光专栏 No.27」）移除；历史里程碑保留并标注为历史阶段；验证检查项增加中文 `label`（机器名保留在 `name`），中文页面不再直接显示英文规则 ID
+- **首页按 `docs/design/men-home-redesign.html` 重设计**：保留 hero 双栏（截图）与现有拓扑动效图，新增设计稿的 philosophy 引言区；`index.astro` 硬编码文案里的「五项检查」→ 十项机械检查、并发表述改为「能并行则并行」；设计稿已纳入版本控制并标注为历史设计依据
+- **`config/free-models.json` 的 `$schema` 指向不存在的 `config/free-models.schema.json`**：删除悬空的远程 `$schema` 引用，避免编辑器校验指向 404
+- **`gate.mjs` 的 `GATE_EXHAUSTED` 事件语义矛盾**：此前记 `gate.failed` 却 `process.exit(0)`（允许收工），与 KPI 的失败计数冲突；改为 `gate.passed` 并在 payload 记 `reason: "exhausted"`，与其余 SKIP 路径（exit 0 → gate.passed）一致
+- **`test/release.test.mjs` 的「无 git 目录」用例名不副实**：该用例并未把临时目录作为 cwd 传入，只断言了返回结构；如实改名为「返回结构合法」，真正的早退分支仍由专门的 PATH shim + GIT_DIR 用例覆盖
+- **`verify.md` 与 `AGENTS.md` 仍写「五项检查」，`AGENTS.md` / `docs/integrations/argus.md` 指向不存在的 `docs/men-integration.md`**：检查说明更新为十项；悬空文档引用移除或改指现有 `docs/integrations/argus.md`
 
 ### Security
 

@@ -1,6 +1,6 @@
 # Argus Design Review 集成指南
 
-> **目的**：把 `cgartlab/argus` 的前端设计代码评审能力集成到本仓库（men 团队）。协议版本 `men-api-version: 1`（见 `docs/men-integration.md`）。
+> **目的**：把 `cgartlab/argus` 的前端设计代码评审能力集成到本仓库（men 团队）。协议版本 `men-api-version: 1`。
 
 ## 1. 快速上手
 
@@ -158,4 +158,4 @@ opencode github run --model opencode/deepseek-v4.1-flash-free --auto --print-log
 - `.argus.yml` —— 本地消费方配置（已在 main，commit 48f79c8）
 - `.github/workflows/design-review.yml` —— CI 流程（已升级：secrets fail-fast；模型用上游自动队列）
 - `AGENTS.md` 项目状态段 --- Argus 集成说明
-- `docs/men-integration.md` --- men-api-version: 1 契约定义（外部契约）
+- 协议版本 `men-api-version: 1` 由 argus 侧契约定义（本仓库不再引用不存在的 `docs/men-integration.md`）

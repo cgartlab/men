@@ -8,7 +8,7 @@
 
 ## 3 秒看懂
 
-**men 是装在 OpenCode 里的 6 人 AI 团队**：你给一句话任务（"查一下…" / "写一篇…" / "评估一下…"），门（men）自动分派给思 / 记 / 持 / 艺 / 寻 五个角色协作完成，全程机械验证，绝不假报完成。
+**men 是装在 OpenCode 里的 6 角色 AI 团队（5 个帮手 + 1 个编排者 men）**：你给一句话任务（"查一下…" / "写一篇…" / "评估一下…"），门（men）自动分派给思 / 记 / 持 / 艺 / 寻 五个角色协作完成，全程机械验证，绝不假报完成。
 
 装完就能跑：
 
@@ -26,7 +26,7 @@ opencode            # 启动 OpenCode，默认 agent 即 men
 |------|------|
 | **6+1 角色分工** | **5 个子角色（思/记/持/艺/寻）+ 1 个编排者 men（门）**：门（编排）/ 思（思考/知识管理）/ 记（代码/写作）/ 持（数据/投资评审/Judge）/ 艺（文生图/审美）/ 寻（搜索/核查），各司其职 |
 | **一键编排** | `/ultrawork` 10 步协议自动调度，多 Wave 并行分发，用户只需给任务一句话 |
-| **双层机械验证** | `verify.mjs` 五项机械检查 + chi 独立 Judge 语义复核，假完成必识破 |
+| **双层机械验证** | `verify.mjs` 10 项机械检查 + chi 独立 Judge 语义复核，假完成必识破 |
 | **安全门禁** | `gate.mjs` 白名单防注入，强化上限 5 次防死循环 |
 | **全量事件审计** | `events.jsonl` 记录 14 种事件，支持命令行回放，所有决策可追溯 |
 | **零依赖脚本** | 纯 Node 运行，验证/门禁/审计三件套无第三方依赖 |
@@ -40,7 +40,7 @@ opencode            # 启动 OpenCode，默认 agent 即 men
 
 ### 前置要求
 
-- **Node.js >= 18**（`@opencode-ai/plugin` engines 要求）
+- **Node.js >= 18**（OpenCode CLI 运行时要求；`@opencode/plugin` 自带类型）
 - 已安装 [OpenCode](https://opencode.ai/) CLI
 
 > **环境要求**：Men 是 OpenCode 插件；模型与密钥由 CC Switch 在本地统一托管，安装无需提供密钥。环境细节见《快速上手》"使用环境"。
@@ -128,13 +128,14 @@ node scripts/setup.mjs
 cd men && opencode
 ```
 
-### 三个核心命令
+### 四个核心命令
 
 | 命令 | 用法 | 说明 |
 |------|------|------|
 | `/ultrawork` | `/ultrawork <任务描述>` | 一键编排：10 步协议自动调度多角色协作 |
 | `/verify` | `/verify <角色名>` | 运行机械验证 + chi 独立 Judge 复核 |
 | `/hyperplan` | `/hyperplan <项目名>` | 深度思考与方案规划：多角度拆解复杂项目为可执行计划 |
+| `/gh-issue` | `/gh-issue <任务描述>` | 本地意图 → GitHub issue → 云端执行（半自动化工作流） |
 
 ---
 
@@ -196,8 +197,9 @@ flowchart LR
 | 命令 | 用法 | 说明 |
 |------|------|------|
 | **ultrawork** | `/ultrawork <任务>` | 10 步协议一键编排：意图判定 -> 规划 -> 多路 Wave 并行 -> 汇总 -> 验证 -> 交付 |
-| **verify** | `/verify <角色>` | 运行 `scripts/verify.mjs` 五项机械检查，随后 chi 以 fresh context 独立 Judge 语义复核 |
+| **verify** | `/verify <角色>` | 运行 `scripts/verify.mjs` 10 项机械检查，随后 chi 以 fresh context 独立 Judge 语义复核 |
 | **hyperplan** | `/hyperplan <项目>` | 深度思考与方案规划：多角度提出方案 -> 生成 plan envelope -> 拆解为可执行子任务 |
+| **gh-issue** | `/gh-issue <任务>` | 本地意图 → GitHub issue → 云端执行 → 人工合并（半自动化，见 [`docs/guide/quickstart.md`](docs/guide/quickstart.md) §5.4） |
 | **release** | `npm run release` | 版本发布：SemVer bump + CHANGELOG + git tag（详见 [`docs/guide/release.md`](docs/guide/release.md)） |
 
 ---
@@ -227,38 +229,42 @@ men/
 |
 |-- .opencode/
 |   |-- agent/                 # 6 个 agent 定义（唯一源代码）
-|   |-- skills/                # 15 个技能包
-|   |-- command/               # 自定义命令（ultrawork / verify / hyperplan）
+|   |-- skills/                # 16 个技能包（ji×4 / si×2 / xun×3 / chi×2 / yi×2 / men×2 + 跨角色 hermes-bot-mode）
+|   |-- command/               # 4 个自定义命令（ultrawork / verify / hyperplan / gh-issue）
 |   |-- plugins/               # 自动化插件（men-verify 产物验证 / men-learn 学习回路）
 |   |   +-- men-sidebar/       # TUI 侧边栏（index.js / tui.js / update-check.mjs）
-|   |-- tui.json               # TUI 侧边栏入口声明
-|   |-- package.json           # @opencode-ai/plugin + @opentui/* 本地依赖
+|   |-- package.json           # @opencode/plugin + @opentui/* 本地依赖
 |   +-- node_modules/          # 本地依赖（不纳入版本控制）
 |
-|-- scripts/                   # 机械脚本（纯 Node，零依赖，共 17 个）
-|   |-- verify.mjs             # check battery -- 五项机械检查
+|-- scripts/                   # 机械脚本（纯 Node，零依赖，共 19 个：18 mjs + 1 ps1）
+|   |-- verify.mjs             # check battery -- 10 项机械检查
 |   |-- gate.mjs               # 门禁 -- 白名单 + 强化上限
 |   |-- event.mjs              # 事件审计 -- append/replay
 |   |-- install.mjs            # 一键安装核心（跨平台）
 |   |-- setup.mjs              # 引导式模型配置
 |   |-- release.mjs            # 版本发布（SemVer + CHANGELOG + tag）
+|   |-- release-notes.mjs      # 发布说明生成
+|   |-- update-release-page.mjs # 站点发布页同步（releases.astro）
 |   |-- learn.mjs              # 学习回路主入口（L0 聚合 + L1 分类）
 |   |-- learn-rules.mjs        # 学习规则判定表
 |   |-- learn-budget.mjs       # 学习预算控制
 |   |-- eval-metrics.mjs       # 8 项 KPI 评估
 |   |-- eval-report.mjs        # 评估报告生成
 |   |-- route-hint.mjs         # 角色路由提示
-|   |-- release-notes.mjs      # 发布说明生成
-|   |-- update-release-page.mjs # 站点发布页同步（releases.astro）
-|   |-- learning.test.mjs      # 学习回路测试（17 用例）
+|   |-- migrate-events.mjs     # 事件迁移
+|   |-- runtime-probe.mjs      # Hermes Bot Mode 环境探针
+|   |-- skillhub-publish.mjs   # 技能发布到 SkillHub
 |   |-- smoke-update-check.mjs # 更新检查冒烟测试
 |   +-- fix-port-4096.ps1      # 修复 OpenCode 端口 4096 占用
 |
 |-- config/
-|   +-- models.json            # 模型知识基（setup.mjs 数据源）
+|   |-- models.json            # 模型知识基（setup.mjs 数据源）
+|   |-- free-models.json       # 免费模型单一事实源
+|   |-- men.schema.json        # men.jsonc schema
+|   +-- models.schema.json     # models.json schema
 |
 +-- docs/
-    |-- PRD.md                 # 产品需求文档（M0-M5 全量）
+    |-- PRD.md                 # 产品需求文档（M0-M7 全量）
     |-- architecture.md        # 架构说明（拓扑/编排/验证）
     |-- governance.md          # 项目治理与决策机制
     |-- guide/                 # 使用指南（quickstart / milestones / release）

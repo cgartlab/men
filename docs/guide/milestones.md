@@ -10,13 +10,15 @@
 | 里程碑 | 主题 | 关键交付物 | 验收结果 | 日期 |
 |--------|------|-----------|----------|------|
 | M0 | 调研 | `docs/research/oh-my-openagent.md`、`docs/research/oh-my-agent.md`、`docs/research/00-m0-synthesis.md` | ✅ 完成：OmO 12 条 + oma 12 条机制合并去重，映射到 F1–F7 | 2026-08-15 |
-| M1 | 骨架 | 6 角色 agent 定义、15 个技能包、3 个 command、3 个脚本 | ✅ 完成：全部按 PRD + M0 决策落地 | 2026-08-15 |
+| M1 | 骨架 | 6 角色 agent 定义、15 个技能包、3 个 command、3 个脚本（**历史阶段数字**） | ✅ 完成：全部按 PRD + M0 决策落地 | 2026-08-15 |
 | M2 | 单兵 | 5 角色独立任务产物（si/ji/xi/yi/chi） | ✅ 完成：**5/5 全部通过**，chi judge 报告 13/13 标准 PASS | 2026-08-15 |
 | M3 | 编排 | ultrawork 三路并行汇总流程跑通 | ✅ 完成：写文章+查新闻+查金价混合任务，多 Wave 分发 + men 汇总 | 2026-08-15 |
 | M4 | 机械验证 | `verify.mjs` / `gate.mjs` / `event.mjs` 三项脚本 + chi 双层复核流程 | ✅ 完成：见下方 M4 验收详情 | 2026-08-15 |
 | M5 | 文档 | `docs/PRD.md`、`docs/architecture.md`、`docs/guide/quickstart.md`、`docs/guide/milestones.md` | ✅ 完成：PRD / architecture / quickstart / milestones / governance 五份文档 | 2026-08-21 |
 | M6 | GitHub 基础设施 + 团队治理 | PR 模板 / Issue 模板 / CODEOWNERS / FUNDING / dependabot / SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md / LICENSE / docs/governance.md | ✅ 完成：GitHub 标准文档与模板全部就位 | 2026-08-21 |
 | M7 | 自主学习回路 | learn.mjs / eval-metrics.mjs / knowledge/ 全部验证通过；3 条 patterns + 3 条 decisions + 1 条 errors | ✅ 完成 | 2026-08-21 |
+
+> **历史阶段 vs 当前状态**：上表 M0–M7 为历史交付，其数字（如 M1 的 15 技能 / 3 命令 / 3 脚本、M4 的五项机械检查）记录**当时**状态，保留不改写。**当前状态**（v0.6.2，2026-12-31 核实）：**16 个技能包**（ji×4 / si×2 / xun×3 / chi×2 / yi×2 / men×2 + 跨角色 hermes-bot-mode）、**4 个自定义命令**（`/ultrawork` `/verify` `/hyperplan` `/gh-issue`）、**19 个脚本**（18 mjs + 1 ps1）、`verify.mjs` **10 项**机械检查（output-exists / secrets / todo-scan / structure / gate-exit-code / models-schema / free-models-manifest / bin-exports-targets / deps-import-consistency / code-hygiene）、事件审计 **14 种** kind。
 
 ## M2 单兵验收详情（5/5 通过）
 
@@ -56,7 +58,7 @@ M4 验收过程中，用 verify.mjs 对"声称完成但未产出文件"的场景
 
 | 脚本 | 功能 | 关键机制 |
 |------|------|----------|
-| `scripts/verify.mjs` | 五项机械检查 | output-exists / secrets / todo-scan / structure / gate-exit-code；`--json` / `--sid` 参数；纯 Node 零依赖 |
+| `scripts/verify.mjs` | 机械检查（**M4 当时五项**；现为 10 项） | output-exists / secrets / todo-scan / structure / gate-exit-code（当时）；`--json` / `--sid` 参数；纯 Node 零依赖 |
 | `scripts/gate.mjs` | stop-hook 门禁 | 白名单 typecheck/test/lint；60s 超时；强化次数上限 5；`GATE_SKIP` / `GATE_EXHAUSTED` 状态 |
 | `scripts/event.mjs` | events.jsonl 读写 | append / list / replay / validate 四子命令；14 种 kind 枚举；`eventId` uuid |
 
@@ -66,7 +68,7 @@ M4 验收过程中，用 verify.mjs 对"声称完成但未产出文件"的场景
 |---|------|------|
 | D1 | **命名暂定 men** | 仓库命名为 `men`（门），团队中文别名"Men Agent 团队"为暂定；命名可后续调整，不影响架构 |
 | D2 | **adapter 后续适配 Codex / OpenClaw** | 当前仅适配 OpenCode；跨运行时复用（Codex、OpenClaw 等）的 adapter 层设计未进入当前里程碑，规划 M5 后启动 |
-| D3 | **M1 先不做插件** | 采用 OpenCode 原生 agent 定义 + command + 脚本；`opencode.json` 中 `plugin: []`，不启用 `@opencode-ai/plugin` |
+| D3 | **M1 先不做插件** | 采用 OpenCode 原生 agent 定义 + command + 脚本；`opencode.json` 中 `plugin: []`，不启用 `@opencode-ai/plugin`（当时包名；现为 `@opencode/plugin`） |
 | D4 | **SenseNova 生图仅 yi 挂载** | 避免其他角色误用外部 API；SenseNova 密钥仅对 yi 暴露 |
 | D5 | **全部脚本纯 Node 零依赖** | verify / gate / event 三个脚本不引入任何 npm 依赖，仅用 Node 内置模块（fs / path / crypto / child_process） |
 | D6 | **事件审计 best-effort** | event.mjs / gate.mjs 的追加事件在命令失败时不阻塞主流程，仅 stderr 警告 |

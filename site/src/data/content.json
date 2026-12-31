@@ -22,7 +22,7 @@
     },
     {
       "title": "双层机械验证",
-      "desc": "verify.mjs 五项机械检查 + chi 独立 Judge 语义复核，假完成必识破",
+      "desc": "verify.mjs 十项机械检查 + chi 独立 Judge 语义复核，假完成必识破",
       "source": "README.md"
     },
     {
@@ -144,7 +144,7 @@
     {
       "name": "/verify",
       "usage": "/verify <角色或路径>",
-      "desc": "单独检查某个角色的产出。先跑脚本查文件，再由持独立审核。",
+      "desc": "双层验证指定角色的产物：先跑 verify.mjs 机械检查，再由持用全新视角独立复核。",
       "agent": "持",
       "source": "docs/guide/quickstart.md",
       "example": "例：/verify ji —— 检查记的代码"
@@ -156,6 +156,14 @@
       "agent": "Men → 思",
       "source": "docs/guide/quickstart.md",
       "example": "例：/hyperplan 设计一个多 Agent 协作系统"
+    },
+    {
+      "name": "/gh-issue",
+      "usage": "/gh-issue <任务描述>",
+      "desc": "把本地意图讨论成结构化 GitHub issue，交给云端 agent 自动执行。本地只负责讨论方向与澄清意图，不负责实现。",
+      "agent": "Men",
+      "source": ".opencode/command/gh-issue.md",
+      "example": "例：/gh-issue 实现深色模式切换组件"
     }
   ],
   "principles": [
@@ -232,7 +240,7 @@
         "step": "7",
         "name": "VERIFY",
         "cn": "机械验证",
-        "desc": "自动运行验证脚本做五项检查（文件存在、密钥安全、TODO 残留、结构完整、退出码）。全部通过才进入下一步。",
+        "desc": "自动运行验证脚本做十项机械检查（产物存在、密钥安全、TODO 残留、结构完整、gate 退出码、模型 schema、free 模型清单、bin/exports 目标、依赖引用一致性、代码卫生）。全部通过才进入下一步。",
         "why": "机器检查比人靠得住"
       },
       {
@@ -260,6 +268,78 @@
   },
   "events": [
     {
+      "kind": "session.created",
+      "group": "任务流转",
+      "when": "一次编排会话开始（任务开始时）",
+      "who": "Men"
+    },
+    {
+      "kind": "session.ended",
+      "group": "任务流转",
+      "when": "一次编排会话结束（任务收尾）",
+      "who": "Men"
+    },
+    {
+      "kind": "boundary",
+      "group": "任务流转",
+      "when": "跨会话/跨环境的边界被跨越时",
+      "who": "Men"
+    },
+    {
+      "kind": "workflow.phase",
+      "group": "任务流转",
+      "when": "编排推进到一个协议阶段（10 步中的某一步）",
+      "who": "Men"
+    },
+    {
+      "kind": "gate.passed",
+      "group": "验证与门禁",
+      "when": "机械门禁/验证通过时",
+      "who": "脚本或 Men"
+    },
+    {
+      "kind": "gate.failed",
+      "group": "验证与门禁",
+      "when": "机械门禁/验证失败时",
+      "who": "脚本或 Men"
+    },
+    {
+      "kind": "blocker.raised",
+      "group": "阻塞处理",
+      "when": "任务遇到阻塞（如缺参数、权限不足、gate 达强化上限、chi 判定 BLOCKED）时",
+      "who": "任意角色"
+    },
+    {
+      "kind": "decision.made",
+      "group": "评审与学习",
+      "when": "做出关键决策（如意图分类、任务派发、学习触发）时",
+      "who": "Men"
+    },
+    {
+      "kind": "decision.missing",
+      "group": "评审与学习",
+      "when": "缺少关键决策记录时（供审计回溯）",
+      "who": "Men"
+    },
+    {
+      "kind": "verify",
+      "group": "验证与门禁",
+      "when": "verify.mjs 机械验证脚本运行时",
+      "who": "自动脚本"
+    },
+    {
+      "kind": "judge",
+      "group": "评审与学习",
+      "when": "持（chi）独立评审某个产出时",
+      "who": "持"
+    },
+    {
+      "kind": "error",
+      "group": "评审与学习",
+      "when": "错误模式被记录到知识库/错误日志时",
+      "who": "自动学习"
+    },
+    {
       "kind": "dispatch",
       "group": "任务流转",
       "when": "Men 把任务派给子 agent 时",
@@ -270,110 +350,78 @@
       "group": "任务流转",
       "when": "子任务完成并交回结果的时候",
       "who": "Men"
-    },
-    {
-      "kind": "judge",
-      "group": "评审与学习",
-      "when": "持（chi）独立评审某个产出时",
-      "who": "持"
-    },
-    {
-      "kind": "verify",
-      "group": "验证与门禁",
-      "when": "自动验证脚本每次运行的时候",
-      "who": "自动脚本"
-    },
-    {
-      "kind": "gate.passed",
-      "group": "验证与门禁",
-      "when": "验证通过时",
-      "who": "自动门禁"
-    },
-    {
-      "kind": "gate.failed",
-      "group": "验证与门禁",
-      "when": "验证没有通过的时候",
-      "who": "自动门禁"
-    },
-    {
-      "kind": "error",
-      "group": "评审与学习",
-      "when": "错误模式被记录到知识库的时候",
-      "who": "自动学习"
-    },
-    {
-      "kind": "task.created",
-      "group": "任务流转",
-      "when": "新任务被创建的时候",
-      "who": "Men"
-    },
-    {
-      "kind": "task.completed",
-      "group": "任务流转",
-      "when": "任务已完成的时候",
-      "who": "Men"
-    },
-    {
-      "kind": "task.failed",
-      "group": "任务流转",
-      "when": "任务失败时",
-      "who": "Men"
-    },
-    {
-      "kind": "blocker.raised",
-      "group": "阻塞处理",
-      "when": "任务遇到阻塞（如缺参数、权限不足）时。",
-      "who": "任意角色"
-    },
-    {
-      "kind": "blocker.resolved",
-      "group": "阻塞处理",
-      "when": "阻塞被解除时",
-      "who": "Men"
-    },
-    {
-      "kind": "loop.retried",
-      "group": "验证与门禁",
-      "when": "验证失败后自动重试时",
-      "who": "Men"
-    },
-    {
-      "kind": "loop.exhausted",
-      "group": "验证与门禁",
-      "when": "重试次数用尽（5 次）之后",
-      "who": "Men"
     }
   ],
   "checks": [
     {
       "id": "E1",
-      "name": "退出码",
+      "name": "output-exists",
+      "label": "产物存在",
       "severity": "FAIL",
-      "desc": "脚本必须以退出码 0 结束。非零退出码意味着执行出错，任务直接判失败。"
+      "desc": "产物存在且非空（>0 字节）。声称完成但文件缺失 = 识破假完成。"
     },
     {
       "id": "E2",
-      "name": "产物存在性",
+      "name": "secrets",
+      "label": "密钥扫描",
       "severity": "FAIL",
-      "desc": "产物路径（如生成的文件、报告）必须实际存在于文件系统。不存在就算失败。"
+      "desc": "扫描硬编码密钥（password/secret/api_key/token 等），命中即失败。"
     },
     {
       "id": "E3",
-      "name": "密钥泄露",
-      "severity": "FAIL",
-      "desc": "输出内容中不得出现疑似密钥、API Key 等敏感信息。"
+      "name": "todo-scan",
+      "label": "TODO 残留",
+      "severity": "WARN",
+      "desc": "扫描 TODO/FIXME/HACK/XXX 标记：代码文件中命中为 FAIL，文档/配置命中为 WARN。"
     },
     {
       "id": "E4",
-      "name": "TODO 残留",
-      "severity": "WARN",
-      "desc": "代码中不应残留未处理的 TODO 注释。这条是警告级——不影响通过，但会提示你回头看看。"
+      "name": "structure",
+      "label": "结构完整",
+      "severity": "FAIL",
+      "desc": "结构检查：.opencode 作用域下 .md frontmatter 合法、所有 .json 可解析。"
     },
     {
       "id": "E5",
-      "name": "结构完整性",
+      "name": "gate-exit-code",
+      "label": "退出码",
       "severity": "FAIL",
-      "desc": "JSON 等结构化产物必须能正常解析。格式损坏算失败。"
+      "desc": "package.json 的 typecheck/test/lint 脚本退出码必须为 0（无对应脚本则 SKIP）。"
+    },
+    {
+      "id": "E6",
+      "name": "models-schema",
+      "label": "模型配置校验",
+      "severity": "FAIL",
+      "desc": "config/models.json 结构校验：顶层 providers/roleDefaults/presets 齐全、模型 id 以 provider 前缀开头、角色引用合法。"
+    },
+    {
+      "id": "E7",
+      "name": "free-models-manifest",
+      "label": "免费模型清单一致",
+      "severity": "FAIL",
+      "desc": "config/free-models.json 与 6 个 agent frontmatter 一致：primary/fallback 为 opencode/ 前缀、6 角色全覆盖、frontmatter 模型在清单内。"
+    },
+    {
+      "id": "E8",
+      "name": "bin-exports-targets",
+      "label": "入口目标存在",
+      "severity": "FAIL",
+      "desc": "package.json 声明的 bin/exports 目标路径必须真实存在。"
+    },
+    {
+      "id": "E9",
+      "name": "deps-import-consistency",
+      "label": "依赖引用一致",
+      "severity": "FAIL",
+      "desc": "根 package.json 的每个 dependency 必须在 scripts/、.opencode/plugins/、.opencode/command/ 中被 import 引用（或位于白名单）。"
+    },
+    {
+      "id": "E10",
+      "name": "code-hygiene",
+      "label": "代码卫生",
+      "severity": "FAIL",
+      "desc": "源码卫生：禁止空 catch、无 timeout 的 spawnSync、裸 console.log（含 MEN_DEBUG 门控者除外）。"
     }
   ],
   "milestones": [
@@ -388,7 +436,7 @@
       "m": "M1",
       "name": "骨架",
       "status": "完成",
-      "detail": "6 角色 agent 定义 + 15 个技能包 + 3 个 command + 15 个脚本",
+      "detail": "6 角色 agent 定义 + 16 个技能包 + 4 个 command + 19 个脚本",
       "source": "docs/PRD.md"
     },
     {
@@ -472,6 +520,12 @@
       "source": "README.md"
     },
     {
+      "title": "发布说明",
+      "path": "docs/guide/release.md",
+      "desc": "版本发布流程与说明",
+      "source": "docs/guide/release.md"
+    },
+    {
       "title": "变更日志",
       "path": "CHANGELOG.md",
       "desc": "Keep a Changelog 风格变更记录",
@@ -516,8 +570,6 @@
     "tagline": "探索数字创作的边界",
     "author": "实验室主理人",
     "authorRole": "动态视觉设计师 · 产品工程师",
-    "since": "2021 年上线",
-    "totalWords": "累计发表 181,790+ 字",
     "intro": "CG 艺术实验室是动态视觉设计师实验室主理人的个人创作空间。写作、设计、编程、AI 工具探索——四种身份在同一个屋檐下工作，用文字记录每一次与工具、与思想、与时代的正面相遇。",
     "story": [
       "最早关注 AI 是从电影《雨果》开始的——片中那台会写字画画的蒸汽朋克机器人。当时觉得那只是噱头。到了 2023 年 Stable Diffusion 本地部署出现，才意识到那个「全能时刻」正在加速到来。",
@@ -582,8 +634,6 @@
     ],
     "weekly": {
       "name": "玄光专栏",
-      "since": "2025/01/03",
-      "latest": "No.27",
       "desc": "一份公开的创作笔记，分享一周里的所思、所用、所见、所闻。"
     },
     "openSource": "CG 艺术实验室的所有代码采用 MIT License 发布，文章与设计作品采用 CC BY-NC-SA 4.0 许可。Men 项目基于相同理念，完全开源，欢迎 fork、贡献、批评、指正。",
@@ -670,10 +720,6 @@
       {
         "id": "package",
         "label": "包管理器"
-      },
-      {
-        "id": "docker",
-        "label": "Docker"
       }
     ],
     "commands": {
@@ -726,12 +772,6 @@
           "label": "pnpm 启动",
           "cmd": "pnpm astro dev --config site/astro.config.mjs"
         }
-      ],
-      "docker": [
-        {
-          "label": "Docker 预览",
-          "cmd": "docker run -it -p 4399:4399 ghcr.io/cgartlab/men:latest"
-        }
       ]
     },
     "faq": [
@@ -753,11 +793,11 @@
       },
       {
         "q": "怎么检查装对了？",
-        "a": "运行 <code>node scripts/verify.mjs</code>，它会跑五项检查——文件在不在、有没有泄露密钥、有没有遗留 TODO 等。全绿就对了。"
+        "a": "运行 <code>node scripts/verify.mjs men --json</code>，它会跑十项机械检查（产物存在、密钥安全、TODO 残留、结构完整、gate 退出码、模型 schema、free 模型清单、bin/exports 目标、依赖引用一致性、代码卫生），全部通过且退出码为 0 就对了。"
       },
       {
         "q": "怎么部署到 GitHub Pages？",
-        "a": "在 GitHub 仓库 Settings → Pages → Source 选 GitHub Actions，然后跑 <code>npm run deploy</code> 就行。"
+        "a": "在 GitHub 仓库 Settings → Pages → Source 选 GitHub Actions。main 分支每次推送会自动触发 <code>Deploy to GitHub Pages</code> workflow 构建并部署站点，无需本地命令。"
       }
     ]
   },

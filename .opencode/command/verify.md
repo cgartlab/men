@@ -47,7 +47,7 @@ node scripts/verify.mjs <目标> --json --sid <sid>
 }
 ```
 
-#### 1.3 五项检查说明
+#### 1.3 十项检查说明
 
 | 检查项 | 含义 | 严重级 |
 |--------|------|--------|
@@ -56,6 +56,11 @@ node scripts/verify.mjs <目标> --json --sid <sid>
 | `todo-scan` | TODO/FIXME/HACK/XXX 计数 | **WARN 级**（不 fail） |
 | `structure` | .md frontmatter 合法性 / .json 可解析 | **FAIL 级** |
 | `gate-exit-code` | typecheck/test/lint 脚本退出码 0 | **FAIL 级** |
+| `models-schema` | `config/models.json` schema 校验 | **FAIL 级** |
+| `free-models-manifest` | `config/free-models.json` 与 6 个 agent 定义一致 | **FAIL 级** |
+| `bin-exports-targets` | package.json 的 bin/exports 目标文件存在 | **FAIL 级** |
+| `deps-import-consistency` | dependencies 均被引用（或位于白名单） | **FAIL 级** |
+| `code-hygiene` | 空 catch / 无 timeout spawnSync / 裸 console.log 扫描 | **FAIL 级** |
 
 #### 1.4 机械判定
 

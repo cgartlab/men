@@ -7,7 +7,7 @@
 
 ## 〇、使用环境（重要）
 
-**Men（门）Agent 团队是 OpenCode 的一个插件（plugin），不是独立应用。** 所谓"安装"，就是把本仓库作为 OpenCode 项目配置载入——OpenCode 在仓库目录启动时自动读取 `opencode.json`，加载 6 个 agent、15 个技能包与自定义命令；MCP 服务器由 CC Switch 按需提供。
+**Men（门）Agent 团队是 OpenCode 的一个插件（plugin），不是独立应用。** 所谓"安装"，就是把本仓库作为 OpenCode 项目配置载入——OpenCode 在仓库目录启动时自动读取 `opencode.json`，加载 6 个 agent、16 个技能包与 4 个自定义命令；MCP 服务器由 CC Switch 按需提供。
 
 **前置环境：**
 - 已安装 **OpenCode**（插件运行宿主）
@@ -15,7 +15,7 @@
 - 模型与密钥由 **CC Switch**（或你本机的 OpenCode 全局配置 `~/.config/opencode/opencode.json`）在本地统一托管
 
 **关于模型密钥与联网（澄清）：**
-- 插件仓库的 `opencode.json` 只声明各 agent 使用的模型 ID（如 `opencode-go/hy3`、`sensenova/glm-5.2`），**不内置任何 API 密钥**。
+- 插件仓库的 `opencode.json` 只声明各 agent 使用的模型 ID（当前全部免费：men/si/ji/chi 用 `opencode/deepseek-v4.1-flash-free`，yi/xun 用 `opencode/nemotron-3.5-super-vl-free`），**不内置任何 API 密钥**。
 - 模型推理所需的密钥与端点，全部由你的 OpenCode 运行环境（CC Switch）在本机提供；**安装流程不需要你提供任何密钥**。
 - 因此仓库自带的 `node scripts/setup.mjs` 只是"未使用 CC Switch、需手动把模型分配到 opencode.json"时的可选辅助，**并非必选步骤**。
 - 网络方面：插件本体安装（git clone + `npm install`）需一次性联网。**MCP 由 CC Switch 统一管理**，仓库的 `opencode.json` 不含 mcp 配置——需联网的 MCP 服务（如 Exa / Context7 / grep.app / GitHub / memory / sequential-thinking）由你的 OpenCode 运行环境（CC Switch）按需提供并注入。模型调用流量走 CC Switch 本地托管，插件本身不直连外网密钥。
@@ -71,8 +71,8 @@ npx @cgartlab/men --global-remove
 ## 二、引导式模型配置（未配置模型的用户**必读**）
 
 > **先判断**：你的模型与密钥已由 **CC Switch**（或本机 OpenCode 全局配置 `~/.config/opencode/opencode.json`）统一托管了吗？
-> - **已配置** ✅ → 跳过本节，直接进入「三、三个命令用法表」。
-> - **没配置 / 不确定** ⚠️ → **不要跳过本节**：Men 的 `opencode.json` 声明了各 agent 的模型 ID（如 `opencode-go/hy3`、`sensenova/glm-5.2`），但这些 provider 必须存在于你的 OpenCode 运行环境；未配置时首次启动 `opencode` 会提示"模型不存在"（安装器摘要也会检测并预警）。
+> - **已配置** ✅ → 跳过本节，直接进入「三、四个命令用法表」。
+> - **没配置 / 不确定** ⚠️ → **不要跳过本节**：Men 的 `opencode.json` 声明了各 agent 的模型 ID（当前为 `opencode/deepseek-v4.1-flash-free` 与 `opencode/nemotron-3.5-super-vl-free`），但这些 provider 必须存在于你的 OpenCode 运行环境；未配置时首次启动 `opencode` 会提示"模型不存在"（安装器摘要也会检测并预警）。
 
 仅当**未使用 CC Switch**、且希望本仓库的 `opencode.json` 自行管理各 agent 的模型分配时，才需要运行引导脚本。以下命令均为"未使用 CC Switch"路径下的**可选**操作：
 
@@ -123,13 +123,14 @@ node scripts/setup.mjs --reset
 - 火山引擎：https://console.volcengine.com
 - DeepSeek：https://platform.deepseek.com
 
-## 三、三个命令用法表
+## 三、四个命令用法表
 
 | 命令 | 用法 | 场景 | 触发 agent |
 |------|------|------|-----------|
 | `/ultrawork <任务>` | 一键编排，men 自动完成意图分诊→拆分→分发→验证→汇总 | 日常绝大多数任务 | men（唯一 spawner） |
 | `/verify <角色或路径>` | 双层验证：机械检查（verify.mjs）+ 语义复核（chi） | 需要独立验收某个角色的产物 | chi（fresh-context Judge） |
 | `/hyperplan <项目>` | 访谈式规划，产出 plan envelope（不执行） | 复杂项目立项、长期规划 | men → si |
+| `/gh-issue <任务>` | 本地意图 → GitHub issue → 云端执行 → 人工合并 | 需要云端 agent 无头执行、维护者合并的协作 | men → issue → agent-run |
 
 ## 四、命令示例
 
@@ -250,6 +251,7 @@ npm run eval -- --sid verify-1787295186835 --json
 | `yi-imagegen` | yi | SenseNova U1 Fast 生图 |
 | `men-status` | men | 查看团队当前状态 / 版本 / 配置健康 |
 | `men-update` | men | 更新 men 仓库到最新版本 |
+| `hermes-bot-mode` | 跨角色 | Hermes Bot Mode 群组有序执行（职责判定三问） |
 
 ## 七、事件审计查看
 

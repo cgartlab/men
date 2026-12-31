@@ -34,7 +34,7 @@ npm run release:major      # 0.1.0 → 1.0.0
 1. 读取 `package.json` 的 `version` 并校验 SemVer（非法退出码 2）
 2. bump 版本号并写回 `package.json`
 3. 在 `CHANGELOG.md` 的 `## [Unreleased]` 下插入 `## [vX.Y.Z] - <今天日期>`，并将 Unreleased 节中已整理的条目迁移到新版本节（空节按 `### Added / Changed / Fixed` 占位）
-4. 同步版本号到 JSON 文件（`opencode.json`、`package-lock.json`、`site/package.json`）和文本文件（`configure.astro`、`AGENTS.md`、`milestones.md`、`governance.md`、`knowledge/README.md`）
+4. 同步版本号到 JSON 文件（`package-lock.json`、`site/package-lock.json`、`site/package.json`）和文本文件（`site/src/pages/docs/configure.astro`、`AGENTS.md`、`docs/guide/milestones.md`、`docs/governance.md`、`knowledge/README.md`、`.opencode/skills/men-status/SKILL.md`、`docs/integrations/argus.md`、`docs/integrations/skillhub.md`、`docs/dsh-customization.md`、`scripts/skillhub-publish.mjs`），共 **13 处**。`opencode.json` 无 version 字段，不参与同步
 5. 若已 `git init`：`git add` + `git commit -m "chore(release): vX.Y.Z"` + `git tag vX.Y.Z`
 
 ### 推送与发布（flag 控制）

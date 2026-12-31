@@ -10,7 +10,7 @@ v0.6.2（M0–M7 完成）。npm 包 `@cgartlab/men` 已发布（`npx @cgartlab/
 
 # Argus Design Review 集成（Optional）
 
-- **协议版本**：`men-api-version: 1`（见 `docs/men-integration.md` §5）。
+- **协议版本**：`men-api-version: 1`（集成说明见 `docs/integrations/argus.md`）。
 - **状态**：集成已完成（`.argus.yml` 存于 `2026-08-31` commit，`design-review.yml` 已升级）。
 - **形态**：Cloud-only（云端 GitHub Actions workflow `design-review.yml`），不在本地 chi judge 链路中。
 - **License**：本项目（men）使用 MIT。但我们依赖 `cgartlab/argus`，其 License 为 **BSL 1.1**（Business Source License 1.1，5 年后转 Apache 2.0），仅限内部使用。集成时请在 `docs/integrations/argus.md §5` 阅读完整 License 警告，避免商业用途合规风险。
@@ -78,7 +78,7 @@ v0.6.2（M0–M7 完成）。npm 包 `@cgartlab/men` 已发布（`npx @cgartlab/
 ## 常用命令
 
 ```bash
-# 验证（五项机械检查：存在性/密钥/TODO/结构/exit code）
+# 验证（十项机械检查：存在性/密钥/TODO/结构/exit code/模型 schema/free 清单/bin-exports/deps 引用/代码卫生）
 node scripts/verify.mjs <角色名或路径> [--json] [--sid <sid>]
 
 # 门禁（白名单 + 强化上限 5 次）
