@@ -173,7 +173,7 @@ const pipeline = [
             {checks.map((c) => (
               <div class="verify-check">
                 <span class="verify-check__badge">{c.severity}</span>
-                <span class="verify-check__name">{c.name}</span>
+                <span class="verify-check__name">{c.label ?? c.name}</span>
               </div>
             ))}
           </div>

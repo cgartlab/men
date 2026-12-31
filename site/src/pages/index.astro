@@ -489,7 +489,7 @@ const faq = install.faq || [];
       font-family: var(--font-mono);
       font-size: var(--font-size-eyebrow);
       color: var(--color-fg-muted);
-      letter-spacing: 0.16em;
+      letter-spacing: var(--letter-spacing-label);
       text-transform: uppercase;
       font-weight: var(--font-weight-semi);
       margin: 0 0 var(--space-5);
@@ -497,7 +497,7 @@ const faq = install.faq || [];
     }
     .hero-eyebrow::before {
       content: '';
-      width: 28px; height: 1px;
+      width: var(--space-8); height: var(--border-width);
       background: var(--color-accent);
       display: inline-block;
     }
@@ -527,7 +527,7 @@ const faq = install.faq || [];
       font-family: var(--font-mono); font-size: var(--font-size-eyebrow); color: var(--color-fg-muted);
     }
     .hero-meta a { color: var(--color-accent-dark); border-bottom: none; }
-    .hero-meta a:hover { color: var(--color-accent-dark); border-bottom: 1px solid var(--color-accent); }
+    .hero-meta a:hover { color: var(--color-accent-dark); border-bottom: var(--border-underline-accent); }
 
     /* 右栏产品截图：圆角 + 阴影浮起（不加任何修饰，原图原样）*/
     .hero-shot {
@@ -652,22 +652,22 @@ const faq = install.faq || [];
   .philosophy {
     padding: var(--space-16) 0 var(--space-12);
     text-align: center;
-    border-top: 1px solid var(--color-line-soft);
-    border-bottom: 1px solid var(--color-line-soft);
+    border-top: var(--border-solid);
+    border-bottom: var(--border-solid);
     background: linear-gradient(180deg,
       color-mix(in srgb, var(--color-bg-warm) 40%, transparent) 0%,
       transparent 100%);
     max-width: none;
   }
   .philosophy__inner {
-    max-width: 720px;
+    max-width: var(--measure-prose);
     margin: 0 auto;
     padding: 0 var(--container-padding-x);
   }
   .philosophy-quote {
-    font-size: clamp(26px, 3vw, 32px);
+    font-size: var(--font-size-h2);
     font-weight: var(--font-weight-medium);
-    line-height: 1.5;
+    line-height: var(--line-height-subhead);
     letter-spacing: var(--letter-spacing-heading);
     color: var(--color-fg);
     text-wrap: balance;

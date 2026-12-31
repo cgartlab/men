@@ -356,60 +356,70 @@
     {
       "id": "E1",
       "name": "output-exists",
+      "label": "产物存在",
       "severity": "FAIL",
       "desc": "产物存在且非空（>0 字节）。声称完成但文件缺失 = 识破假完成。"
     },
     {
       "id": "E2",
       "name": "secrets",
+      "label": "密钥扫描",
       "severity": "FAIL",
       "desc": "扫描硬编码密钥（password/secret/api_key/token 等），命中即失败。"
     },
     {
       "id": "E3",
       "name": "todo-scan",
+      "label": "TODO 残留",
       "severity": "WARN",
       "desc": "扫描 TODO/FIXME/HACK/XXX 标记：代码文件中命中为 FAIL，文档/配置命中为 WARN。"
     },
     {
       "id": "E4",
       "name": "structure",
+      "label": "结构完整",
       "severity": "FAIL",
       "desc": "结构检查：.opencode 作用域下 .md frontmatter 合法、所有 .json 可解析。"
     },
     {
       "id": "E5",
       "name": "gate-exit-code",
+      "label": "退出码",
       "severity": "FAIL",
       "desc": "package.json 的 typecheck/test/lint 脚本退出码必须为 0（无对应脚本则 SKIP）。"
     },
     {
       "id": "E6",
       "name": "models-schema",
+      "label": "模型配置校验",
       "severity": "FAIL",
       "desc": "config/models.json 结构校验：顶层 providers/roleDefaults/presets 齐全、模型 id 以 provider 前缀开头、角色引用合法。"
     },
     {
       "id": "E7",
       "name": "free-models-manifest",
+      "label": "免费模型清单一致",
       "severity": "FAIL",
       "desc": "config/free-models.json 与 6 个 agent frontmatter 一致：primary/fallback 为 opencode/ 前缀、6 角色全覆盖、frontmatter 模型在清单内。"
     },
     {
       "id": "E8",
       "name": "bin-exports-targets",
+      "label": "入口目标存在",
       "severity": "FAIL",
       "desc": "package.json 声明的 bin/exports 目标路径必须真实存在。"
     },
     {
       "id": "E9",
       "name": "deps-import-consistency",
+      "label": "依赖引用一致",
       "severity": "FAIL",
       "desc": "根 package.json 的每个 dependency 必须在 scripts/、.opencode/plugins/、.opencode/command/ 中被 import 引用（或位于白名单）。"
     },
     {
       "id": "E10",
       "name": "code-hygiene",
+      "label": "代码卫生",
       "severity": "FAIL",
       "desc": "源码卫生：禁止空 catch、无 timeout 的 spawnSync、裸 console.log（含 MEN_DEBUG 门控者除外）。"
     }
