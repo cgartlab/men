@@ -71,7 +71,7 @@
 2. 保留 YAML frontmatter（description/mode/model）
 3. 保留 CHARTER_CHECK 字段
 4. 全员红线逐字一致
-5. 模型分配以 `opencode.json` 的 agent 字段为准
+5. 模型分配以 `.opencode/agent/*.md` 的 frontmatter `model:` 为准（subagent 唯一稳定生效点），单一事实源为 `config/free-models.json`；provider id 是 `opencode`，不是 `opencode-zen`
 
 ### 3.2 Skill 包变更
 
@@ -118,7 +118,7 @@ flowchart TD
 
 | 标准 | 检查项 |
 |------|--------|
-| 机械验证 | verify.mjs 5 项全 PASS，退出码 0 |
+| 机械验证 | verify.mjs 10 项全 PASS，退出码 0 |
 | 红线遵守 | 7 条全员红线无一违反 |
 | 一致性 | agent 定义中全员红线逐字一致 |
 | 完整性 | frontmatter / CHARTER_CHECK / 项目规范参考节完整 |

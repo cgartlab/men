@@ -83,7 +83,7 @@ const seealso = [
           <tbody>
             <tr>
               <td><strong>第一层</strong></td>
-              <td>用脚本检查：文件是否存在、有没有泄露密钥、有没有遗留 TODO、结构是否完整、退出码是否正常</td>
+              <td>用脚本检查：产物是否存在、有没有泄露密钥、有没有遗留 TODO、结构是否完整、gate 退出码是否正常、模型 schema 与 free 模型清单、bin/exports 目标、依赖引用一致性、代码卫生</td>
               <td>任一不通过就判失败</td>
             </tr>
             <tr>
@@ -108,8 +108,8 @@ const seealso = [
           <thead><tr><th>路径</th><th>里面放了什么</th></tr></thead>
           <tbody>
             <tr><td><code>.opencode/agent/</code></td><td>6 个角色的设定文件（门/思/记/持/艺/寻）</td></tr>
-            <tr><td><code>.opencode/skills/</code></td><td>15 个技能包，教每个角色具体怎么做某类任务</td></tr>
-            <tr><td><code>.opencode/command/</code></td><td>3 个自定义命令：/ultrawork、/verify、/hyperplan</td></tr>
+            <tr><td><code>.opencode/skills/</code></td><td>16 个技能包，教每个角色具体怎么做某类任务</td></tr>
+            <tr><td><code>.opencode/command/</code></td><td>4 个自定义命令：/ultrawork、/verify、/hyperplan、/gh-issue</td></tr>
             <tr><td><code>scripts/</code></td><td>自动检查、事件记录、经验提取等脚本</td></tr>
             <tr><td><code>docs/</code></td><td>项目文档：架构、治理、路线图等</td></tr>
             <tr><td><code>knowledge/</code></td><td>团队知识库：踩过的坑、好方法、决策记录</td></tr>

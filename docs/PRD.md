@@ -45,7 +45,7 @@ men 收到任务先走四类意图判定：
 ### 3.3 双层验证（机械 + 语义）
 
 ```
-verify.mjs 五项机械检查（退出码/文件存在性/secrets/TODO/structure）
+verify.mjs 10 项机械检查（output-exists/secrets/todo-scan/structure/gate-exit-code/models-schema/free-models-manifest/bin-exports-targets/deps-import-consistency/code-hygiene）
      ↓ 全 PASS 才进入
 chi fresh-context 独立 Judge 语义复核（只信自己的检查结果，不信自述）
      ↓
@@ -64,13 +64,15 @@ chi fresh-context 独立 Judge 语义复核（只信自己的检查结果，不�
 | 里程碑 | 交付物 | 状态 |
 |--------|--------|------|
 | M0 调研 | `docs/research/` 三份（OmO + oma + 合成笔记） | ✅ 完成 |
-| M1 骨架 | 6 角色 agent 定义 + 15 个技能包 + 3 个 command + 3 个脚本 | ✅ 完成 |
+| M1 骨架 | 6 角色 agent 定义 + 15 个技能包 + 3 个 command + 3 个脚本（**历史阶段数字**） | ✅ 完成 |
 | M2 单兵 | 5 角色独立任务验收（si 团队简介、ji skill 结构、xun AI 新闻、yi Logo 概念、chi judge 报告） | ✅ 完成（5/5） |
 | M3 编排 | ultrawork 三路并行汇总跑通（写文章+查新闻+查金价混合任务） | ✅ 完成 |
 | M4 机械验证 | verify.mjs / gate.mjs / event.mjs 三项脚本 + chi 双层复核跑通；识破"假完成"（产出文件缺失）、修复 verify.mjs structure 误报（非 `.opencode/` 作用域的 .md 跳过 frontmatter 检查） | ✅ 完成 |
 | M5 文档 | PRD / architecture / quickstart / milestones / governance / learning-architecture 六份文档 | ✅ 完成 |
 | M6 GitHub 基础设施 | LICENSE (MIT) / CONTRIBUTING / SECURITY / CODE_OF_CONDUCT / PR&Issue 模板 / CODEOWNERS / FUNDING / dependabot / CI workflow / docs/governance | ✅ 完成 |
 | M7 自主学习回路 | learn.mjs / eval-metrics.mjs / knowledge/errors/ / knowledge/patterns/ / knowledge/decisions/ | ✅ 完成：已验证 learn.mjs 正确提取 REVISION_NEEDED，eval-metrics.mjs 计算 8 项 KPI |
+
+> **历史阶段 vs 当前状态**：上表 M0–M7 均为**历史交付**，其数字（如 M1 的 15 技能 / 3 命令 / 3 脚本）记录的是**当时**交付物，保留历史事实不改写。**当前状态**（v0.6.2）为：**16 个技能包**（ji×4 / si×2 / xun×3 / chi×2 / yi×2 / men×2 + 跨角色 hermes-bot-mode）、**4 个自定义命令**（`/ultrawork` `/verify` `/hyperplan` `/gh-issue`）、**19 个脚本**（18 mjs + 1 ps1）、`verify.mjs` **10 项**机械检查。
 
 ## 五、验收标准
 

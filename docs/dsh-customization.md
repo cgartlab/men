@@ -25,7 +25,7 @@
 |------|------|----------|
 | **意图门** | 关键词判定表（search/analyze/team/hyperplan） | 规则分类，低置信→问用户，不猜 |
 | **10 步编排** | CERTAINTY→TRIAGE→PLAN→DISPATCH→COLLECT→EVALUATE→VERIFY→REPORT→LEARN→LOOP | prompt 驱动，todo 跟踪，上限 5 次 |
-| **双层验证** | verify.mjs（5 项机械检查）+ chi fresh-context judge | 机械优先，拒绝 LLM 自评 |
+| **双层验证** | verify.mjs（10 项机械检查）+ chi fresh-context judge | 机械优先，拒绝 LLM 自评 |
 | **门禁** | gate.mjs 白名单（lint/test/typecheck）+ 强化上限 5 | 超时 60s，GATE_EXHAUSTED 报"卡住" |
 | **事件审计** | event.mjs append → events.jsonl（14 种事件） | append-only，best-effort |
 | **学习回路** | learn.mjs → knowledge/errors/ + knowledge/patterns/ | L0 聚合 + L1 规则分类 |
@@ -93,7 +93,7 @@ ${DSH_HOME:-$HOME/.dsh}/.agent-presets/<id>/
 | **event.mjs** | `pwsh` 调用或 dsh 审计服务 | ⭐ 易 | v1 保持 JSONL |
 | **learn.mjs** | `pwsh` 调用 | ⭐ 易 | |
 | **knowledge/** | 文件 + skill provider 注入 | ⭐⭐ 中 | 需注册 skill 提供器 |
-| **15 个 skills** | `skills.register()` 或 skill provider | ⭐⭐ 中 | SKILL.md → dsh skill 格式 |
+| **16 个 skills** | `skills.register()` 或 skill provider | ⭐⭐ 中 | SKILL.md → dsh skill 格式 |
 | **/verify 命令** | dsh commands service 或 persona 内协议 | ⭐⭐ 中 | |
 | **/hyperplan 命令** | 同上 | ⭐⭐ 中 | |
 | **men-sidebar TUI** | Client Slot 注册 | ⭐⭐⭐ 难 | 需 dsh Slot API，工作量较大 |

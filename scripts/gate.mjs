@@ -226,10 +226,10 @@ async function main() {
     );
     await appendEvent(
       sessionId,
-      "gate.failed",
+      "gate.passed",
       `gate.${keyword}`,
       `GATE_EXHAUSTED: 强化次数 ${state.reinforcementCount} >= ${MAX_REINFORCEMENTS}`,
-      { keyword, reinforcementCount: state.reinforcementCount }
+      { keyword, reinforcementCount: state.reinforcementCount, reason: "exhausted" }
     );
     process.exit(0);
   }

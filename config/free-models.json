@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/cgartlab/men/main/config/free-models.schema.json",
   "version": "1.0.0",
   "comment": "Men 团队的 OpenCode free 模型清单 —— 单一事实源（对齐 argus 的 config/free-models.yml）。所有角色模型都从这里取，不在别处硬编码。",
   "verified_at": "2026-10-21T21:00:00+08:00",

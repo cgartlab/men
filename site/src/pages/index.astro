@@ -5,11 +5,20 @@ import { SITE } from '../data/site';
 import { Icon } from 'astro-icon/components';
 
 const base = '/';
-const pageTitle = content.hero.title + ' — ' + content.hero.subtitle;
+const pageTitle = 'Men · 推开这扇门 — OpenCode 6+1 Agent 团队';
 const install = content.install || {};
 
 /* ---------- 安装：单条命令（两平台相同，不再切 tab）---------- */
 const installCmd = 'npx @cgartlab/men';
+
+/* ---------- Hero 文案（首页专属，以设计稿为准）---------- */
+const hero = {
+  eyebrow: 'OpenCode 首发 · 6+1 Agent 团队 · CG Art Lab',
+  title: '推开这扇门',
+  subtitle: '围绕一人内容创作与工程协作的 AI 团队。你说一句话，门把它分给六个角色，同时开工、层层验证、诚实汇报。',
+};
+
+/* ---------- 设计理念引言（设计稿 philosophy 区）---------- */
 
 /* ---------- 滚动展示：Agent 数据 ---------- */
 const showcaseAgents = [
@@ -39,7 +48,7 @@ const showcaseAgents = [
     role: '工程师',
     icon: 'lucide:code-2',
     desc: '写代码、写文章和文档，改完先自查再交。',
-    detail: '写代码、管代码仓库、写文章和文档。每次做完先跑一遍检查，看文件在不在、有没有漏掉的地方。全部通过才交给你，没做完就说没做完，不糊弄。',
+    detail: '写代码、管代码仓库、写文章和文档。每次做完先跑十项机械检查，看文件在不在、有没有漏掉的地方。全部通过才交给你，没做完就说没做完，不糊弄。',
     skills: ['写代码', '管 GitHub', '跑检查', '写文章文档', '整理文件'],
     constraint: '检查全过才交，不编"做完了"',
   },
@@ -92,8 +101,9 @@ const faq = install.faq || [];
     <div class="hero__grid">
       <!-- 左栏：标题 → 副标题 → 安装命令（参考 magpie：左对齐内容流 + 底部小字）-->
       <div class="hero-content">
+        <p class="hero-eyebrow">{hero.eyebrow}</p>
         <h1 id="hero-title" class="hero-title">推开<em>这扇门</em></h1>
-        <p class="hero-desc">{content.hero.subtitle}</p>
+        <p class="hero-desc">{hero.subtitle}</p>
 
         <aside class="hero-install" aria-label="安装">
           <div class="hero-install__row">
@@ -106,7 +116,7 @@ const faq = install.faq || [];
           <p class="hero-install__meta">粘贴命令到终端</p>
         </aside>
 
-        <p class="hero-meta">{SITE.version} · 开源 · Node ≥ 18</p>
+        <p class="hero-meta">{SITE.version} · MIT 开源 · Node ≥ 18 · <a href={SITE.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
       </div>
 
       <!-- 右栏：产品截图（OpenCode 界面中 Men 出现的位置，用户素材原样使用）-->
@@ -115,6 +125,16 @@ const faq = install.faq || [];
       </figure>
     </div>
   </header>
+
+  <!-- ===== Philosophy 引言（设计稿 pull-quote 区，hero 之后）===== -->
+  <section class="philosophy" aria-label="设计理念">
+    <div class="philosophy__inner">
+      <p class="philosophy-quote">
+        你说的话，就是团队的<em>开工指令</em>。<br />
+        分工、验证、复盘——它们自己来完成。
+      </p>
+    </div>
+  </section>
 
   <!-- ===== Team（编辑索引网格，非卡片）===== -->
   <section class="team" aria-labelledby="team-title">
@@ -248,7 +268,7 @@ const faq = install.faq || [];
           <rect x="280" y="232" width="220" height="110" rx="16" class="topo-node topo-node--hub" />
           <text x="390" y="264" text-anchor="middle" class="topo-label topo-label--hub-cn">Men</text>
           <text x="390" y="294" text-anchor="middle" class="topo-label topo-label--hub-sub">判断该谁做 · 派活</text>
-          <text x="390" y="324" text-anchor="middle" class="topo-label topo-label--hub-sub2">最多 4 个同时跑</text>
+          <text x="390" y="324" text-anchor="middle" class="topo-label topo-label--hub-sub2">能并行则并行</text>
           <rect x="280" y="232" width="220" height="110" rx="16" class="topo-pulse" />
         </g>
 
@@ -290,8 +310,8 @@ const faq = install.faq || [];
         <g>
           <rect x="830" y="256" width="186" height="66" rx="10" class="topo-node topo-node--verify" />
           <text x="923" y="278" text-anchor="middle" class="topo-label topo-label--node-title">脚本检查</text>
-          <text x="923" y="296" text-anchor="middle" class="topo-label topo-label--node-sub">五项检查</text>
-          <text x="923" y="312" text-anchor="middle" class="topo-label topo-label--node-micro">文件·密钥·TODO·结构·退出码</text>
+          <text x="923" y="296" text-anchor="middle" class="topo-label topo-label--node-sub">十项机械检查</text>
+          <text x="923" y="312" text-anchor="middle" class="topo-label topo-label--node-micro">见 verify.mjs</text>
           <circle cx="1004" cy="264" r="4" class="topo-status topo-status--active" />
         </g>
 
@@ -355,7 +375,7 @@ const faq = install.faq || [];
 
         { q: '我不会写代码，能用吗？', a: '能用。日常使用只需要用大白话说出你想做什么。' },
 
-        { q: '怎么检查装对了？', a: '安装完成后会自动验证。你也可以手动运行验证命令，五项检查全过就对了。' },
+        { q: '怎么检查装对了？', a: '安装完成后会自动验证。你也可以手动运行 <code>npm run verify</code>，十项机械检查全过就对了。' },
       ]).map((item) => (
         <details class="faq__item">
           <summary class="faq__q">{item.q}</summary>
@@ -464,6 +484,23 @@ const faq = install.faq || [];
       display: flex; flex-direction: column; justify-content: center;
       align-items: flex-start; text-align: left; min-width: 0;
     }
+    /* 眉标：等宽大写 + 前置赤陶短线（设计稿 hero-eyebrow） */
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--font-size-eyebrow);
+      color: var(--color-fg-muted);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: var(--font-weight-semi);
+      margin: 0 0 var(--space-5);
+      display: inline-flex; align-items: center; gap: var(--space-3);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--color-accent);
+      display: inline-block;
+    }
     .hero-title {
       font-size: clamp(48px, 5vw, 64px);
       font-weight: var(--font-weight-semi);
@@ -489,6 +526,8 @@ const faq = install.faq || [];
       margin-top: var(--space-4);
       font-family: var(--font-mono); font-size: var(--font-size-eyebrow); color: var(--color-fg-muted);
     }
+    .hero-meta a { color: var(--color-accent-dark); border-bottom: none; }
+    .hero-meta a:hover { color: var(--color-accent-dark); border-bottom: 1px solid var(--color-accent); }
 
     /* 右栏产品截图：圆角 + 阴影浮起（不加任何修饰，原图原样）*/
     .hero-shot {
@@ -607,6 +646,38 @@ const faq = install.faq || [];
   }
   .hero-install__copy:hover { color: var(--color-accent-dark); background: var(--color-accent-tint); }
   .hero-install__meta { margin: var(--space-3) 0 0; font-size: var(--font-size-small); color: var(--color-fg-tertiary); }
+
+  /* ===== Philosophy 引言（设计稿 pull-quote 区）=====
+     居中大引文，上下细分割线，暖调渐变底——设计稿 .philosophy。 */
+  .philosophy {
+    padding: var(--space-16) 0 var(--space-12);
+    text-align: center;
+    border-top: 1px solid var(--color-line-soft);
+    border-bottom: 1px solid var(--color-line-soft);
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--color-bg-warm) 40%, transparent) 0%,
+      transparent 100%);
+    max-width: none;
+  }
+  .philosophy__inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 var(--container-padding-x);
+  }
+  .philosophy-quote {
+    font-size: clamp(26px, 3vw, 32px);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    letter-spacing: var(--letter-spacing-heading);
+    color: var(--color-fg);
+    text-wrap: balance;
+    margin: 0;
+  }
+  .philosophy-quote em {
+    color: var(--color-accent-dark);
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+  }
 
   /* ===== Team（编辑索引网格，非卡片）=====
      参考 docs/design/men-home-redesign.html 的 .team 段落。
@@ -923,6 +994,7 @@ const faq = install.faq || [];
     .team__header { grid-template-columns: 1fr; gap: var(--space-4); margin-bottom: var(--space-8); }
     .team__cell-role { grid-template-columns: 72px 1fr; gap: var(--space-4); }
     .team__cell-cn { font-size: 64px; }
+    .philosophy { padding: var(--space-12) 0 var(--space-8); }
   }
   @media (max-width: 480px) {
     .team__cell-role { grid-template-columns: 1fr; }

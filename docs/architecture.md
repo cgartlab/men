@@ -37,7 +37,7 @@ flowchart TD
     D --> E[COLLECT<br/>收集产物]
     E --> F[EVALUATE<br/>si 回评]
     F --> G{VERIFY 双层}
-    G -->|verify.mjs<br/>机械检查| G1{五项全 PASS?}
+    G -->|verify.mjs<br/>机械检查| G1{10 项全 PASS?}
     G1 -->|否| D
     G1 -->|是| G2[chi judge<br/>fresh-context 语义复核]
     G2 -->|FAIL| D
@@ -69,13 +69,18 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    A[子任务产物<br/>文件/退出码] --> B[verify.mjs<br/>五项机械检查]
+    A[子任务产物<br/>文件/退出码] --> B[verify.mjs<br/>10 项机械检查]
     B --> B1[output-exists]
     B --> B2[secrets]
     B --> B3[todo-scan]
     B --> B4[structure]
     B --> B5[gate-exit-code]
-    B1 & B2 & B3 & B4 & B5 -->|汇总 JSON<br/>退出码非 0 即 FAIL| C{机械门禁}
+    B --> B6[models-schema]
+    B --> B7[free-models-manifest]
+    B --> B8[bin-exports-targets]
+    B --> B9[deps-import-consistency]
+    B --> B10[code-hygiene]
+    B1 & B2 & B3 & B4 & B5 & B6 & B7 & B8 & B9 & B10 -->|汇总 JSON<br/>退出码非 0 即 FAIL| C{机械门禁}
     C -->|有 FAIL| D[回到失败点重试]
     C -->|全 PASS| E[chi fresh-context<br/>独立 Judge]
     E -->|PASS| F[gate.passed → event.mjs]
@@ -129,19 +134,20 @@ men/
 │   │   ├── chi.md              ← 持 — 投资与评审
 │   │   ├── yi.md               ← 艺 — 视觉设计
 │   │   └── xun.md              ← 寻 — 搜索与研究
-│   ├── skills/                 ← 15 个 skill
+│   ├── skills/                 ← 16 个 skill
 │   │   ├── chi-invest / chi-judge
 │   │   ├── ji-frontend-design / ji-github / ji-l1-verify
 │   │   ├── ji-content-write / si-knowledge / si-plan-compose
 │   │   ├── xun-factcheck / xun-rss-scan / xun-search
 │   │   ├── yi-design / yi-imagegen
-│   │   └── men-status / men-update
+│   │   ├── men-status / men-update
+│   │   └── hermes-bot-mode     ← 跨角色（Hermes Bot Mode 群组有序执行）
 │   ├── command/                ← 4 个自定义命令
 │   │   ├── ultrawork.md        ← 一键编排
 │   │   ├── verify.md           ← 验证命令
 │   │   ├── hyperplan.md        ← 访谈式规划
 │   │   └── gh-issue.md         ← 本地意图 → GitHub issue
-│   ├── package.json            ← @opencode-ai/plugin 本地依赖
+│   ├── package.json            ← @opencode/plugin + @opentui/* 本地依赖
 │   └── .gitignore
 │
 ├── .github/
@@ -155,18 +161,26 @@ men/
 │   ├── dependabot.yml
 │   └── projects.json
 │
-├── scripts/                    ← 纯 Node 零依赖脚本
-│   ├── verify.mjs              ← 五项机械检查
+├── scripts/                    ← 纯 Node 零依赖脚本（18 mjs + 1 ps1）
+│   ├── verify.mjs              ← 10 项机械检查
 │   ├── gate.mjs                ← 门禁
 │   ├── event.mjs               ← 事件审计
 │   ├── install.mjs             ← 一键安装核心
+│   ├── setup.mjs               ← 引导式模型配置
 │   ├── release.mjs             ← 版本发布
+│   ├── release-notes.mjs       ← 发布说明生成
+│   ├── update-release-page.mjs ← 站点发布页同步（releases.astro）
 │   ├── learn.mjs               ← 自主学习循环入口
 │   ├── learn-rules.mjs         ← 学习分类规则
 │   ├── learn-budget.mjs        ← 学习预算
 │   ├── eval-metrics.mjs        ← 评估指标计算
 │   ├── eval-report.mjs         ← 评估报告生成
-│   ├── fix-port-4096.ps1       ← 端口修复
+│   ├── route-hint.mjs          ← 角色路由提示
+│   ├── migrate-events.mjs      ← 事件迁移
+│   ├── runtime-probe.mjs       ← Hermes Bot Mode 环境探针
+│   ├── skillhub-publish.mjs    ← 技能发布到 SkillHub
+│   ├── smoke-update-check.mjs  ← 更新检查冒烟测试
+│   └── fix-port-4096.ps1       ← 端口修复
 
 │
 ├── docs/
