@@ -21,6 +21,9 @@
 
 ### Added
 
+- **防漂移测试 `test/site-docs-facts.test.mjs`**（进 CI）：锁住 `site/src/data/content.json` 与 `scripts/verify.mjs` 的检查 id 集合、`.opencode/command/` 命令文件、`scripts/event.mjs` 的 KINDS 枚举、`.opencode/skills` / `scripts` 真实数量，以及 README / quickstart 中的计数表述；并禁止 content.json 再出现已下线的 Docker / ghcr.io / `npm run deploy` 错误信息。
+- **首页拓扑图窄屏可发现性**：≤768 也启用右侧渐隐（此前只有 ≤480）并显示「左右滑动查看完整协作图」提示，避免平板宽度下误以为图被截断。
+
 ### Changed
 
 ### Fixed

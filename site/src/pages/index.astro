@@ -332,6 +332,7 @@ const faq = install.faq || [];
         </g>
       </svg>
     </div>
+    <p class="topo__hint">左右滑动查看完整协作图</p>
 
     <div class="topo-legend">
       <span class="topo-legend__item"><span class="topo-legend__dot topo-legend__dot--input"></span>用户输入</span>
@@ -802,6 +803,13 @@ const faq = install.faq || [];
     max-width: var(--measure-prose);
 }
   .topo-diagram { overflow-x: auto; }
+  .topo__hint {
+    display: none;
+    margin: var(--space-3) 0 0;
+    text-align: center;
+    font-size: var(--font-size-small);
+    color: var(--color-fg-muted);
+  }
   /* SVG 内 font-size 是用户单位，实际字号 = font-size × (渲染宽 / 1200)。
      容器放宽 + min-width 1080px 后桌面约 0.9×；小标签字号一并抬到 13.5px（实际 ≥12px）。 */
   .topo-svg { width: 100%; height: auto; min-width: 1080px; }
@@ -989,6 +997,12 @@ const faq = install.faq || [];
     .hero__grid { grid-template-columns: 1fr; gap: var(--space-8); }
     :root { --section-pad: var(--space-8); }   /* 窄屏板块间距 64px（仍统一） */
     .topo__header { flex-direction: column; gap: var(--space-2); }
+    /* 窄屏/平板：拓扑图是固定宽度 + 横向滚动，右侧渐隐提示还有内容 */
+    .topo__hint { display: block; }
+    .topo-diagram {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    }
     /* 窄屏触控目标：tab 补到 44px（站内标准，P2-4） */
     .team__grid { grid-template-columns: 1fr; }
     .team__header { grid-template-columns: 1fr; gap: var(--space-4); margin-bottom: var(--space-8); }
@@ -1003,11 +1017,6 @@ const faq = install.faq || [];
   }
   @media (max-width: 480px) {
     .hero-title { font-size: clamp(1.8rem, 8vw, 2.2rem); }
-    /* 窄屏下拓扑图是「固定宽度 + 横向滚动」，右侧渐隐提示还有内容 */
-    .topo-diagram {
-      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-      mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-    }
     .hero-actions { flex-direction: column; align-items: stretch; }
     .hero-cta { justify-content: center; }
     /* 0.5 倍缩放下小字只剩 5–7px → 抬到 1000px（横向可滚动），并隐藏最密两行小字 */
