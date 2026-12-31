@@ -23,7 +23,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.170",
-    "astro": "^7.4.4",
+    "astro": "^7.5.3",
     "astro-icon": "^1.2.0"
   },
   "devDependencies": {
