@@ -40,6 +40,7 @@
 
 - **parse5 override 到 8.1.1**：npm `overrides` 强推，消除 `GHSA-wp8c-jm64-5g84`（低位代理数解码越界导致 DoS，影响 `>=7.0.0 <8.1.1`）带出的 4 个 high 审计条目（唯一独立公告为 `parse5`，其余 3 个为传递依赖继承等级），本地 `npm audit` 归零。已知限制：parse5 8 为 ESM-only，Node < 22.12 上 `require("parse5")` 会 `ERR_REQUIRE_ESM`；men 自身代码不走该加载链，无实际影响，但第三方在旧 Node 上走 `@opentui/solid` JSX 运行时转译会命中
 - **site 依赖安全 override**（[#204](https://github.com/cgartlab/men/pull/204)）：`css-what` / `vite` / `semver` 钉到已修复版本
+- **site `domutils` override 到 4.1.0**：domutils 被 `css-select@6.0.0` 钉在 `3.2.2`（`css-select@6` 声明 `domutils ^3.2.2`，经 `svgo@4.1.0` 引入），而安全公告要求 `>=4.1.0`，导致 Dependabot 的 /site domutils 安全更新工作流持续失败（`audit result not viable: dependency_still_vulnerable`）。`overrides` 强推 `domutils` 到 `4.1.0`，`npm audit` 归零；本地 `npm run build` 实测 16 页构建通过，证明 `domutils@4` 与 `css-select@6` 运行时兼容
 
 ## [v0.6.2](https://github.com/cgartlab/men/compare/v0.6.1...v0.6.2) - 2026-11-01
 
