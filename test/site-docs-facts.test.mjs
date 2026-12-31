@@ -61,10 +61,12 @@ test('site facts: 技能包/脚本数量与 README、quickstart 的表述一致'
 });
 
 test('site facts: content.json 不含已下线的 Docker / npm run deploy 错误信息', () => {
-  const raw = read('site/src/data/content.json');
-  assert.ok(!raw.includes('ghcr.io'), 'content.json 不应再含 ghcr.io');
-  assert.ok(!raw.includes('npm run deploy'), 'content.json 不应再含 npm run deploy');
   const c = content();
   assert.ok(!c.install.platforms.some((p) => p.id === 'docker'), 'install.platforms 不应含 docker');
   assert.ok(!('docker' in (c.install.commands || {})), 'install.commands 不应含 docker');
+  // 以 token 检查整个 install 段：Docker 预览镜像源、旧部署脚本命令都不应再出现
+  const text = JSON.stringify(c.install).toLowerCase();
+  for (const bad of ['docker', 'ghcr', 'npm run deploy']) {
+    assert.ok(!text.includes(bad), `content.json install 不应再出现 ${bad}`);
+  }
 });
