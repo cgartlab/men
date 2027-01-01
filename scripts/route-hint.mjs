@@ -16,6 +16,13 @@ import { pathToFileURL } from 'node:url';
 
 const PATTERNS_DIR = 'knowledge/patterns';
 
+/** 提取模式标题：h1 优先并剥掉「模式：/反模式：」前缀，无 h1 时退回第一个 ## 小节名 */
+function extractTitle(content) {
+  const h1 = content.match(/^# ([^\r\n]+)/m);
+  const raw = (h1 ? h1[1] : (content.match(/^## ([^\r\n]+)/m) || ['', ''])[1]).trim();
+  return raw.replace(/^(反)?模式[：:]\s*/, '');
+}
+
 /** 读取所有 pattern 文件的 frontmatter */
 function readPatterns() {
   if (!fs.existsSync(PATTERNS_DIR)) return [];
@@ -40,8 +47,9 @@ function readPatterns() {
         status: fm.status || 'active',
         created: fm.created || '',
         file: file,
-        // 提取模式标题（第一个 ## 行）
-        title: (content.match(/^## (.+)$/m) || ['', ''])[1],
+        // 提取模式标题：h1 优先（真实标题形如「# 模式：xxx」），
+        // 无 h1 时退回第一个 ## 小节名（learn 自动生成的文件没有 h1）
+        title: extractTitle(content),
       });
     } catch { /* skip malformed */ }
   }
