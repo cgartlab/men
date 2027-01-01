@@ -40,7 +40,8 @@ function ensureDir(d) {
 
 /** 从 markdown 文件头部解析 YAML frontmatter（--- 包裹） */
 function parseFrontmatter(content) {
-  const m = content.match(/^---\n([\s\S]*?)\n---/);
+  // 兼容 CRLF：仓库文件在 Windows 检出为 CRLF，只用 \n 会导致 created/id 解析为空
+  const m = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) return {};
   const out = {};
   for (const line of m[1].split('\n')) {

@@ -50,7 +50,7 @@ function usage() {
  * 扫描并（可选）修复单个 session 的 events.jsonl
  * @returns {number} 修复行数（dry-run 时为检测到的行数）
  */
-function processSession(file, dryRun) {
+export function processSession(file, dryRun) {
   const raw = fs.readFileSync(file, 'utf8');
   // F22：替换子串不跨行——直接在原文上 replaceAll，行尾与末尾换行天然不动
   // （此前 split/join 会按主导行尾重拼，混合行尾文件被归一化）。

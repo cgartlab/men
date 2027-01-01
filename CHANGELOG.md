@@ -21,6 +21,7 @@
 
 ### Added
 
+- **`route-hint.mjs` / `migrate-events.mjs` 回归测试**（`test/route-hint-migrate.test.mjs`，此前零测试覆盖）：锁住 route-hint 的标题解析（h1 优先、无 h1 退回 ## 小节、统计字段）与 migrate-events 的 `processSession`（精确匹配 `"type":"decision"`、dry-run 不改写、保留行尾、不留 tmp）。
 - **防漂移测试 `test/site-docs-facts.test.mjs`**（进 CI）：锁住 `site/src/data/content.json` 与 `scripts/verify.mjs` 的检查 id 集合、`.opencode/command/` 命令文件、`scripts/event.mjs` 的 KINDS 枚举、`.opencode/skills` / `scripts` 真实数量，以及 README / quickstart 中的计数表述；并禁止 content.json 再出现已下线的 Docker / ghcr.io / `npm run deploy` 错误信息。
 - **首页拓扑图窄屏可发现性**：≤768 也启用右侧渐隐（此前只有 ≤480）并显示「左右滑动查看完整协作图」提示，避免平板宽度下误以为图被截断。
 
@@ -28,6 +29,9 @@
 
 ### Fixed
 
+- **`route-hint.mjs` 的路由提示全是泛化标题**：标题取的是第一个 `## ` 小节名（「模式」「问题」），而真实标题在 `# 模式：xxx`（h1），导致 6 条提示都变成「参考模式: 模式」「已知错误模式: 问题」这类无用文本。改为 h1 优先并剥掉「模式：/反模式：」前缀，无 h1 时退回第一个 `## ` 小节名（learn 自动生成的 pattern 没有 h1）。
+- **`learn.mjs` 的 `parseFrontmatter` 在 Windows CRLF 下失效**：正则只匹配 `^---\n`，而仓库文件在 Windows 检出为 CRLF（`core.autocrlf=true`），`created` 被读成空字符串、`id` 回退为文件名，`rebuildIndex()` 生成的索引缺日期与真实 id。改为 `^---\r?\n` 兼容两种行尾。
+- **`docs/architecture.md` D19 声明与代码不符**：原写「学习回流闭环（R1-R5）已落地」，实际仅 R3 chi plan review 与 R4 KPI 落盘已落地；R1 `route-hint.mjs` 虽已实现但 men 未接入路由前预检（`men.md` 无调用），R2 `learn.mjs --apply` 未实现，R5 si-knowledge 未引用 patterns 索引。改为如实描述为「部分落地」。
 - **`release.mjs` 产出的 CHANGELOG 版本标题丢失 compare 链接**：`bumpChangelog()` 只写 `## [vX.Y.Z] - <date>`，于是每次发版后新版本段与重置后的 `## [Unreleased]` 都不带链接，而其余 20 个历史版本段全是 `## [vX.Y.Z](…/compare/vPrev...vX.Y.Z)`。v0.6.2 就是这么发出去的。现在 `bumpChangelog` 接收上一个版本号，两处标题都补齐 compare 链接（`prevVersion` 可带或不带 `v` 前缀，缺省时退回无链接形式以兼容旧调用）
 - **GitHub Release 标题被 TL;DR 整段污染**：`gh release create` 的 `--title` 直接取 CHANGELOG 里首个 `> ` 整行，而 TL;DR 后来改成了「一整段」的格式，导致 v0.6.2 的 Release 标题变成 **263 字**（历史惯例是 `vX.Y.Z — 短主题`，≤44 字）。新增 `shortReleaseTheme()`：剥掉 `> ` 与 `**TL;DR**：` 前缀、去掉行内 markdown 标记、按 `——` / 句号截断、超长硬截到 44 字加省略号
 - **`## [v0.6.2]` 与 `## [Unreleased]` 的 compare 链接补回**（v0.6.2 已发布，属产物修正）：`v0.6.2` 段补 `compare/v0.6.1...v0.6.2`，Unreleased 段补 `compare/v0.6.2...main`；同时修掉 v0.6.2 段 TL;DR 与「你需要做什么」之间的多余空行
