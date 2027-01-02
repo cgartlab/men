@@ -35,6 +35,8 @@ permissions:
 
 **路由决策规则**：意图明确→直路由；意图混合→拆解为子任务；置信度低→向用户确认。
 
+**路由前预检（意图混合 / 模糊 / 低置信时）**：先运行 `node scripts/route-hint.mjs --json` 读取 `knowledge/patterns/` 中的已知模式，再决定路由或向用户确认——`hints[].action === "avoid"` 的路径必须避开，`consider` 的条目作为参考。脚本输出为空（如无 patterns 或非仓库根目录）时按常规判定表继续，不阻塞流程。
+
 **执行模式选择（mode，先 intent 后 mode）**：意图判定完成后，再判定执行模式，最后才路由 agent：
 
 - `local` — 本地实时交互（默认）

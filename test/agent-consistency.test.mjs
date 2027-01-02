@@ -393,3 +393,16 @@ test('hermes-bot-mode 通道选择表覆盖 message_agent 与 delegate_task', ()
   // 群组 / DM / 单内并行三通道都要出现
   assert.ok(text.includes('群组内回复'));
 });
+
+test('D19 R1: men.md 在低置信路由前预检 route-hint patterns', () => {
+  const men = read(path.join(AGENT_DIR, 'men.md'));
+  assert.ok(men.includes('route-hint.mjs'), 'men.md 未接入 route-hint.mjs');
+  assert.ok(men.includes('knowledge/patterns/'), 'men.md 未说明 patterns 来源');
+  assert.ok(men.includes('路由前预检'), 'men.md 缺路由前预检步骤');
+});
+
+test('D19 R5: si-knowledge 在规划/归档前引用 patterns 索引', () => {
+  const text = readRel('.opencode/skills/si-knowledge/SKILL.md');
+  assert.ok(text.includes('knowledge/patterns/index.md'), 'si-knowledge 未引用 patterns 索引');
+  assert.ok(text.includes('route-hint.mjs'), 'si-knowledge 未关联 route-hint.mjs');
+});
