@@ -21,6 +21,7 @@
 
 ### Added
 
+- **补齐 D19 的 R1/R5 学习回流闭环**：`men.md` 在意图混合 / 模糊 / 低置信时先运行 `node scripts/route-hint.mjs --json` 预检 `knowledge/patterns/`（避开 `action: avoid`，参考 `consider`，输出为空时不阻塞）；`si-knowledge` SKILL.md 增加「规划/归档前预检 patterns」节引用 `knowledge/patterns/index.md`。`test/agent-consistency.test.mjs` 新增 2 条契约断言防再次漂移；D19 文档同步更新，仅剩 R2 `learn.mjs --apply` 未实现。
 - **`route-hint.mjs` / `migrate-events.mjs` 回归测试**（`test/route-hint-migrate.test.mjs`，此前零测试覆盖）：锁住 route-hint 的标题解析（h1 优先、无 h1 退回 ## 小节、统计字段）与 migrate-events 的 `processSession`（精确匹配 `"type":"decision"`、dry-run 不改写、保留行尾、不留 tmp）。
 - **防漂移测试 `test/site-docs-facts.test.mjs`**（进 CI）：锁住 `site/src/data/content.json` 与 `scripts/verify.mjs` 的检查 id 集合、`.opencode/command/` 命令文件、`scripts/event.mjs` 的 KINDS 枚举、`.opencode/skills` / `scripts` 真实数量，以及 README / quickstart 中的计数表述；并禁止 content.json 再出现已下线的 Docker / ghcr.io / `npm run deploy` 错误信息。
 - **首页拓扑图窄屏可发现性**：≤768 也启用右侧渐隐（此前只有 ≤480）并显示「左右滑动查看完整协作图」提示，避免平板宽度下误以为图被截断。

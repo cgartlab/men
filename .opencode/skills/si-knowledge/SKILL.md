@@ -19,6 +19,14 @@ license: Apache-2.0
 
 本技能负责**知识管理**。实时信息获取、新内容创作由其他角色负责。
 
+## 规划/归档前预检 patterns
+
+进行知识整理、复盘或归档前，先读取 `knowledge/patterns/index.md`（或运行 `node scripts/route-hint.mjs --json`）加载已知模式清单：
+
+- `anti-pattern`（`action: avoid`）— 归纳与归档时避开同类错误，不重复踩坑
+- `pattern`（`action: consider`）— 复用已验证的知识组织与沉淀方式
+- 索引由 `learn.mjs` 自动维护，**勿手动编辑**；新增模式会在后续任务中累积
+
 ## 不要触发
 
 - ❌ **实时搜索** — 查最新新闻、外部资料，用 xun-search / xun-rss-scan
