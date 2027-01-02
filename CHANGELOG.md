@@ -28,6 +28,7 @@
 
 ### Changed
 
+- **Argus 模型队列差异记录**（`docs/integrations/argus.md §6.2`）：记录 2027-01-02 核对到的上游队列状态（`config/free-models.yml` 仍为 2026-10-29，刷新 PR #218 BLOCKED、weekly workflow 停于 2026-11-16）及与 men `config/free-models.json` 的差异（`beam-free` 在本机因 RegionError 被否决，但 argus 跑在 GitHub runner 不可直接类推）。明确本仓库不 pin、不代改上游的处理口径。
 - **Dependabot 对 `solid-js` 大版本升级加 ignore**（`.github/dependabot.yml`）：`@opentui/solid@0.9.19`（当前最新版）的 peer 要求 `solid-js: ^1.9.12`，而 solid-js 2.0.6 会导致 `npm install --prefix .opencode` ERESOLVE 失败，且未同步 `FALLBACK_OPENCODE_DEPS` 时 CI 必红。从机制上阻止该不兼容 PR 反复出现，关闭 #215；待上游 `@opentui/solid` 支持 2.x 后移除此 ignore。
 
 ### Fixed
