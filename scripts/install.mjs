@@ -130,7 +130,7 @@ export const FALLBACK_OPENCODE_DEPS = Object.freeze({
   "@opencode/plugin": "2.7.0",
   "@opentui/core": "0.9.19",
   "@opentui/solid": "0.9.19",
-  "solid-js": "1.9.17",
+  "solid-js": "1.9.21",
 });
 
 // .opencode/package.json 缺失时的最小模板：从根 package.json 派生运行时依赖，加兜底依赖
