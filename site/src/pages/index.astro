@@ -549,76 +549,7 @@ const faq = install.faq || [];
        必须允许收缩，让 .hero-install__code 自己换行。 */
     min-width: 0;
   }
-  .hero-install__panel, .hero-install__cmd, .hero-install__row { min-width: 0; }
-  /* 命令条 + 右侧装饰标识 同一行（标识落在命令条右边的空白里，用户红框位置） */
-  .hero-install__body { display: flex; align-items: center; gap: var(--space-6); }
-  /* 装饰标识：有机环（空心的「门」）+ 一颗沿门孔飞过的小光点（无限循环）——
-     表达「一行命令穿过这扇门，团队开工」。纯装饰，不参与语义。 */
-  .hero-install__art {
-    position: relative;
-    flex: 1 1 auto; min-width: 0;
-    height: 96px;
-    display: grid; place-items: center;
-  }
-  /* 外圈柔光：呼吸（放大 + 淡出），把标识与背景连起来 */
-  .hero-install__art-halo {
-    position: absolute;
-    width: 116px; height: 116px; border-radius: 50%;
-    background: radial-gradient(circle, var(--color-accent-tint) 0%, transparent 68%);
-    animation: art-halo 5s ease-in-out infinite;
-  }
-  /* 细描边轨道：缓慢自转，给静止的标识一点「活着」的动静 */
-  .hero-install__art-orbit {
-    position: absolute;
-    width: 84px; height: 84px; border-radius: 50%;
-    border: 1px dashed color-mix(in srgb, var(--color-accent) 45%, transparent);
-    animation: art-orbit 24s linear infinite;
-  }
-  .hero-install__art-mark {
-    position: relative;
-    width: 62px; height: auto;
-    color: var(--color-accent);          /* 图形装饰：亮赤陶（品牌规则允许） */
-    filter: drop-shadow(0 2px 10px color-mix(in srgb, var(--color-accent) 22%, transparent));
-  }
-  /* 小光点：从左穿过门孔到右，无限循环 */
-  .hero-install__art-dot {
-    position: absolute;
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--color-accent-soft);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
-    animation: art-pass 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-  /* 门内的小闪点：门开合的呼吸感（与光点错相位） */
-  .hero-install__art-spark {
-    position: absolute;
-    width: 4px; height: 4px; border-radius: 50%;
-    background: var(--color-accent-dark);
-    animation: art-spark 3s ease-in-out infinite;
-  }
-  @keyframes art-halo {
-    0%, 100% { transform: scale(0.86); opacity: 0.55; }
-    50%      { transform: scale(1.06); opacity: 0.95; }
-  }
-  @keyframes art-orbit { to { transform: rotate(360deg); } }
-  /* 从左外 → 穿门孔（中心稍作停留）→ 右外，然后淡出重来 */
-  @keyframes art-pass {
-    0%   { translate: -58px 0; opacity: 0; }
-    12%  { opacity: 1; }
-    42%  { translate: -2px 0; opacity: 1; }
-    58%  { translate: 2px 0; opacity: 1; }
-    88%  { opacity: 1; }
-    100% { translate: 58px 0; opacity: 0; }
-  }
-  @keyframes art-spark {
-    0%, 100% { transform: scale(0.7); opacity: 0.35; }
-    50%      { transform: scale(1.5); opacity: 0.9; }
-  }
-  /* 无障碍：用户要求减少动效时全部静止 */
-  @media (prefers-reduced-motion: reduce) {
-    .hero-install__art-halo, .hero-install__art-orbit,
-    .hero-install__art-dot, .hero-install__art-spark { animation: none; }
-    .hero-install__art-dot { opacity: 1; translate: 0 0; }
-  }
+  .hero-install__row { min-width: 0; }
   /* 命令条本体：纸白底 + shadow-as-border（0 0 0 1px，Vercel 手法）+ 圆角；宽度由内容决定 */
   .hero-install__row {
     display: inline-flex; align-items: center; gap: var(--space-2);

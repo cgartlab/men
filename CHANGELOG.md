@@ -27,8 +27,11 @@
 
 ### Changed
 
+- **Dependabot 对 `solid-js` 大版本升级加 ignore**（`.github/dependabot.yml`）：`@opentui/solid@0.9.19`（当前最新版）的 peer 要求 `solid-js: ^1.9.12`，而 solid-js 2.0.6 会导致 `npm install --prefix .opencode` ERESOLVE 失败，且未同步 `FALLBACK_OPENCODE_DEPS` 时 CI 必红。从机制上阻止该不兼容 PR 反复出现，关闭 #215；待上游 `@opentui/solid` 支持 2.x 后移除此 ignore。
+
 ### Fixed
 
+- **首页残留 70 行装饰标识死样式**：`175b193` 重做 hero 时删掉了模板中的 `hero-install__art*` 元素，却留下了对应的 CSS 规则与 4 组 `@keyframes`（`art-halo`/`art-orbit`/`art-pass`/`art-spark`）。这些死样式使 `site/scripts/text-contrast-audit.mjs` 长期把 `.hero-install__art-mark`（`--color-accent` 3.04:1）列为「字号待定、需人工确认」的假阳性。删除未被任何模板或脚本引用的死规则，审计输出的不确定项归零。
 - **`route-hint.mjs` 的路由提示全是泛化标题**：标题取的是第一个 `## ` 小节名（「模式」「问题」），而真实标题在 `# 模式：xxx`（h1），导致 6 条提示都变成「参考模式: 模式」「已知错误模式: 问题」这类无用文本。改为 h1 优先并剥掉「模式：/反模式：」前缀，无 h1 时退回第一个 `## ` 小节名（learn 自动生成的 pattern 没有 h1）。
 - **`learn.mjs` 的 `parseFrontmatter` 在 Windows CRLF 下失效**：正则只匹配 `^---\n`，而仓库文件在 Windows 检出为 CRLF（`core.autocrlf=true`），`created` 被读成空字符串、`id` 回退为文件名，`rebuildIndex()` 生成的索引缺日期与真实 id。改为 `^---\r?\n` 兼容两种行尾。
 - **`docs/architecture.md` D19 声明与代码不符**：原写「学习回流闭环（R1-R5）已落地」，实际仅 R3 chi plan review 与 R4 KPI 落盘已落地；R1 `route-hint.mjs` 虽已实现但 men 未接入路由前预检（`men.md` 无调用），R2 `learn.mjs --apply` 未实现，R5 si-knowledge 未引用 patterns 索引。改为如实描述为「部分落地」。
