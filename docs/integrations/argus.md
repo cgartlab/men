@@ -142,6 +142,8 @@ opencode github run --model opencode/deepseek-v4.1-flash-free --auto --print-log
 >
 > **上游队列的 3 层防护**：`refresh()` 过滤 `deprecated` / `regions: []` 标记 → `--check` 拦截非法队列 → 上游 CI 每次 push 跑 `Model Config Change Tests`。模型可用性问题在上游修（改 `model-scores.yml`），本仓库无需改动。
 
+**队列差异快照（2027-01-02 核对）**：上游 `config/free-models.yml` 仍停留在 `generated_at: 2026-10-29`（primary `opencode/deepseek-v4.1-flash-free`，fallback `opencode/beam-free,opencode/nemotron-3.5-super-vl-free`）；刷新 PR #218（2026-11-16 生成，fallback 扩至 6 个但仍含 `beam-free`）处于 BLOCKED 未合并，weekly 刷新 workflow 最后一次成功运行为 2026-11-16。与本仓库 `config/free-models.json`（2026-10-21 本机实测）的差异：`opencode/beam-free` 在本机因 `RegionError: This model is not available in your country` 已列入 `rejected`，本仓库第三顺位用 `opencode/minimax-m3.1-flash-free`；但 argus 跑在 GitHub runner，地区可能与本机不同，不能据此断定上游队列不可用。处理口径不变：本仓库不 pin、不代改上游；若 argus-review 日志出现 `RegionError`，按上表在上游 `config/model-scores.yml` 给对应 ID 加 `regions: []`。
+
 ## 7. 版本同步
 
 | 文档 | 关联版本 |
