@@ -6,6 +6,12 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 3
+    # @opentui/solid@0.9.19（当前最新版）peer 要求 solid-js ^1.9.12；
+    # solid-js 2.x 会导致 npm install --prefix .opencode ERESOLVE 失败。
+    # 待上游 @opentui/solid 支持 2.x 后移除此 ignore。
+    ignore:
+      - dependency-name: "solid-js"
+        update-types: ["version-update:semver-major"]
     labels:
       - "dependencies"
       - "chore"
